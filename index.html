@@ -20,9 +20,10 @@
  --rose:#F4E4EA;
  --mist:#F2EEEC;     /* base */
  --paper:#FBF9F8;
- --mute:#76626E;
+ --mute:#614D5A;
  --on-dark:#F6EEF2;
- --on-dark-2:#C9B2BF;
+ --on-dark-2:#DCCAD3;
+ --on-dark-lead:#F2E6EC; /* body text on aubergine */
  --scent:#9C84C4;    /* set by the scent picker */
  /* type */
  --f:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -53,7 +54,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .sec{padding-block:var(--sec)}
 .tight{padding-top:0}
 .lead{font-size:clamp(18px,1.6vw,21px);font-weight:300;line-height:1.6;max-width:36ch;color:var(--mute)}
-.dk .lead,.ink .lead{color:var(--on-dark-2)}
+.dk .lead,.ink .lead,.hero .lead{color:var(--on-dark-lead)}
 .mono{font:400 13px/1.4 var(--m);letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
 .ink{background:var(--ink);color:var(--on-dark)}
 .rose{background:var(--rose)}
@@ -71,6 +72,13 @@ em{font-style:normal;color:var(--plum)}
 .btn:hover i{transform:translateX(-6px)}
 .btn.light{background:var(--paper);color:var(--ink)}
 .btn.light::before{background:var(--blush)}
+.btn.sm{min-height:52px;padding:0 26px;font-size:15.5px}
+.blush .btn.light::before{background:var(--ink)}
+.blush .btn.light:hover{color:var(--paper)}
+.per{display:inline-flex;align-items:center;gap:10px;margin:0 0 30px;font:500 14px/1.3 var(--m);letter-spacing:.01em;color:#4A3742;direction:rtl}
+.per::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--plum)}
+.per.on{color:var(--on-dark-lead);margin:18px 0 0}
+.per.on::before{background:var(--blush)}
 .link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .45s var(--ease)}
 .link:hover{background-size:100% 1px}
 .link::after{content:"←";margin-inline-start:10px;transition:transform .45s var(--ease)}
@@ -152,6 +160,17 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .picker button[aria-pressed=true] i{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
 .now{margin-top:14px;color:var(--on-dark-2);text-align:center;min-height:1.4em}
 
+/* ===== Photo slots: drawings stay until the photo file exists ===== */
+.slot>.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;pointer-events:none;transition:opacity .8s var(--ease)}
+.slot.has-img{aspect-ratio:var(--ar);overflow:hidden;border-radius:var(--r);background:none}
+.slot.has-img>.photo{opacity:1}
+.slot.has-img>:not(.photo){display:none!important}
+.hero-slot:not(.has-img){display:contents}
+.hero-slot.has-img{position:relative;width:min(100%,440px);border-radius:calc(var(--r) + 12px);box-shadow:0 40px 80px -40px #0e030a}
+.vis.has-img{flex:none;min-height:0;border-radius:calc(var(--r) - 8px)}
+.fan.has-img{height:auto;width:100%;display:block}
+.band .orb.has-img{width:min(78vw,400px);border-radius:var(--r)}
+
 /* ===== Statement ===== */
 .statement .big{font-size:clamp(32px,4.4vw,66px);font-weight:300;line-height:1.18;letter-spacing:-.02em;max-width:21ch}
 .statement .w{display:grid;gap:40px}
@@ -161,7 +180,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .pn{position:relative;overflow:hidden;border-radius:var(--r);padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:360px;box-shadow:var(--lift);transition:translate .6s var(--ease)}
 .pn:hover{translate:0 -4px}
 .pn .txt p{margin-top:10px;max-width:34ch;color:var(--mute)}
-.pn.ink .txt p{color:var(--on-dark-2)}
+.pn.ink .txt p{color:var(--on-dark-lead)}
 .vis{position:relative;flex:1;min-height:200px;display:grid;place-items:center}
 .steam-v svg{width:min(100%,340px);height:auto;overflow:visible}
 .steam-v .wisp{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;opacity:0;filter:blur(5px);animation:rise 6s ease-in-out infinite}
@@ -170,7 +189,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .steam-v .bloom{position:absolute;bottom:0;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--scent) 70%,transparent),transparent 65%);filter:blur(20px);transition:background .8s}
 .swap-v{display:flex;align-items:flex-end;justify-content:center;gap:22px}
 .swap-v [data-vial]{width:74px}
-.swap-v [data-vial]:last-child{animation:swap 4.8s var(--ease) infinite}
+.swap-v [data-vial]:nth-child(2){animation:swap 4.8s var(--ease) infinite}
 @keyframes swap{0%,30%{transform:none}45%,70%{transform:translateY(-34px) rotate(6deg)}85%,100%{transform:none}}
 .thread-v svg{width:min(100%,230px);height:auto}
 .thread-v .turn{transform-origin:120px 120px;animation:spin 16s linear infinite}
@@ -183,11 +202,12 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .sv{position:relative;display:block;text-align:center;padding:24px 8px 8px;border-radius:var(--r);transition:background .5s}
 .sv:hover{background:#ffffff08}
 .sv .v{position:relative;width:min(42%,104px);margin:0 auto 26px;transition:transform .7s var(--ease)}
+.sv .v.has-img{width:min(100%,230px)}
 .sv .v::before{content:"";position:absolute;inset:20% -60%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 65%);filter:blur(18px);opacity:.45;transition:opacity .6s}
 .sv:hover .v{transform:translateY(-14px) rotate(-4deg)}
 .sv:hover .v::before{opacity:.85}
 .sv .mono{display:block;color:var(--on-dark-2);margin-top:6px}
-.sv p{color:var(--on-dark-2);font-size:15px;margin:12px auto 0;max-width:26ch}
+.sv p{color:var(--on-dark-lead);font-size:15px;margin:12px auto 0;max-width:26ch}
 [data-vial] svg{display:block;width:100%;height:auto;position:relative;filter:drop-shadow(0 24px 22px #0e030a40)}
 
 /* ===== Kit ===== */
@@ -219,13 +239,19 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .cta h2{max-width:13ch;margin:0 auto 44px;font-size:clamp(42px,6.4vw,96px)}
 
 /* ===== Benefits ===== */
-.ben{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:clamp(40px,5vw,72px)}
-.ben>div{background:var(--paper);border-radius:24px;padding:28px 26px 30px;box-shadow:var(--lift);transition:translate .6s var(--ease)}
-.ben>div:hover{translate:0 -4px}
-.ben i{display:block;width:30px;height:30px;border-radius:50%;margin-bottom:36px;background:radial-gradient(circle at 35% 35%,#fff9,transparent 60%),var(--c)}
-.ben h3{font-size:19px}
-.ben p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--mute)}
-.rose .ben>div{background:#ffffffb3}
+.ben{display:grid;gap:26px;margin-top:clamp(36px,4.5vw,64px)}
+.ben>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:start}
+.ben svg{grid-row:span 2;width:30px;height:30px;margin-top:2px;fill:none;stroke:var(--plum);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ben h3{font-size:18px;line-height:1.35}
+.ben p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--mute);max-width:40ch}
+@media(min-width:760px){
+ .ben{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .ben>div{display:block;background:var(--paper);border-radius:22px;padding:26px 26px 28px;transition:translate .6s var(--ease)}
+ .ben>div:hover{translate:0 -3px}
+ .ben svg{display:block;margin:0 0 22px}
+ .ben p{margin-top:6px}
+}
+@media(min-width:1000px){.ben{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ===== Compare ===== */
 .cmp{margin-top:clamp(40px,5vw,72px);display:grid;gap:8px}
@@ -236,8 +262,8 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .cmp .row>span:not(:first-child){font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
 .cmp .row>span.y{color:var(--ink);font-weight:500}
 .cmp .row>span.y::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--scent);transition:background .6s}
-.cmp .row.hl{background:var(--ink);color:var(--on-dark)}
-.cmp .row.hl>span:not(:first-child){color:var(--on-dark-2)}
+.cmp .row.hl{background:color-mix(in srgb,var(--rose) 70%,var(--paper));min-height:52px;margin-top:4px}
+.cmp .row.hl>span{font-weight:400;font-size:14.5px;color:var(--mute)}
 .cmp .cap{margin-top:14px;font-size:15px;color:var(--mute);max-width:60ch}
 
 /* ===== Perks ===== */
@@ -259,6 +285,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .pinfo h1{font-size:clamp(46px,6vw,88px)}
 .pinfo .price{justify-content:flex-end}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px}
+.kit-chips{margin:-12px 0 30px}
 .chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 20px;border-radius:999px;background:var(--paper);font-weight:500;font-size:15px;box-shadow:var(--lift);transition:background .35s,color .35s,transform .35s var(--ease)}
 .chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .chip:hover{transform:translateY(-2px)}
@@ -287,7 +314,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .band .orb [data-vial]{width:30%;transform:rotate(-6deg);transition:transform .8s var(--ease)}
 .band:hover .orb [data-vial]{transform:rotate(0) translateY(-10px)}
 .band h2{font-size:clamp(46px,6.6vw,96px);margin:14px 0 22px}
-.band .lead{color:#4d3c46}
+.band .lead{color:#3F2F39}
 .band .mono{color:var(--mute)}
 .when{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:40px;padding:0 18px;border-radius:999px;background:#ffffffb3;font-weight:500;font-size:15px}
 .when::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -307,7 +334,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .values{display:grid;gap:16px}
 .values>div{background:#ffffff0a;border-radius:var(--r);padding:clamp(28px,3vw,44px)}
 .values .dot{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:56px;background:radial-gradient(circle at 35% 35%,#fff8,transparent 60%),var(--c)}
-.values p{margin-top:10px;color:var(--on-dark-2);max-width:30ch}
+.values p{margin-top:10px;color:var(--on-dark-lead);max-width:30ch}
 
 /* ===== FAQ ===== */
 .faq-g{display:grid;gap:40px}
@@ -411,8 +438,10 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <ul class="hfacts rv"><li>מתברג ביד בפחות מדקה<sup>*</sup></li><li>4 ריחות להתחלה<sup>*</sup></li><li>מחסנית מתחלפת בלי כלים<sup>*</sup></li></ul>
       </div>
       <div class="stage">
-        <div class="plate"></div>
-        <div class="prod" data-prod></div>
+        <div class="slot hero-slot" data-img="images/hero-shower.jpg" data-alt="ראש המקלחת של Velvet Rain על קיר אבן כהה, בתוך אדים" style="--ar:3/4" data-eager>
+          <div class="plate"></div>
+          <div class="prod" data-prod></div>
+        </div>
         <div class="picker" data-picker role="group" aria-label="בחירת ריח"></div>
         <p class="now mono" data-now aria-live="polite"></p>
       </div>
@@ -428,15 +457,15 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
   <section class="sec tight">
     <div class="w bento">
       <article class="pn rose rv">
-        <div class="vis steam-v"><div class="bloom"></div><svg viewBox="0 0 300 300" aria-hidden="true"><path class="wisp" d="M110 270c-30-40 30-70 0-120s30-80 10-120"/><path class="wisp" d="M160 280c-30-45 35-75 0-125s30-80 5-125"/><path class="wisp" d="M205 270c-25-40 28-70 2-115s25-70 8-110"/></svg></div>
+        <div class="vis steam-v slot" data-img="images/feature-steam.jpg" data-alt="אדים עולים מראש המקלחת על רקע ורוד עמום" style="--ar:4/5"><div class="bloom"></div><svg viewBox="0 0 300 300" aria-hidden="true"><path class="wisp" d="M110 270c-30-40 30-70 0-120s30-80 10-120"/><path class="wisp" d="M160 280c-30-45 35-75 0-125s30-80 5-125"/><path class="wisp" d="M205 270c-25-40 28-70 2-115s25-70 8-110"/></svg></div>
         <div class="txt"><h3>ריח שעולה עם האדים</h3><p>המים עוברים דרך המחסנית בידית, והריח מתפזר בכל המקלחת.</p></div>
       </article>
       <article class="pn ink rv">
-        <div class="vis swap-v"><div data-vial="1"></div><div data-vial="0"></div></div>
+        <div class="vis swap-v slot" data-img="images/feature-cartridges.jpg" data-alt="ארבע מחסניות הריח של Velvet Rain זו לצד זו" style="--ar:1/1"><div data-vial="1"></div><div data-vial="0"></div></div>
         <div class="txt"><h3>מחליפים בשנייה</h3><p>ריח מעורר לבוקר ורגוע לערב. פותחים את הידית ומחליפים מחסנית.</p></div>
       </article>
       <article class="pn blush rv">
-        <div class="vis thread-v"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="92" fill="#fff" opacity=".55"/><polygon points="120,58 173.7,89 173.7,151 120,182 66.3,151 66.3,89" fill="#F6EEF2"/><circle cx="120" cy="120" r="40" fill="#5B2549" opacity=".12"/><circle cx="120" cy="120" r="22" fill="#5B2549" opacity=".85"/><g class="turn"><circle cx="120" cy="120" r="112" fill="none" stroke="#5B2549" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M120 8l9 6-9 6" fill="none" stroke="#5B2549" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+        <div class="vis thread-v slot" data-img="images/feature-install.jpg" data-alt="יד מבריגה את ראש המקלחת על הצינור, בלי כלים" style="--ar:4/3"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="92" fill="#fff" opacity=".55"/><polygon points="120,58 173.7,89 173.7,151 120,182 66.3,151 66.3,89" fill="#F6EEF2"/><circle cx="120" cy="120" r="40" fill="#5B2549" opacity=".12"/><circle cx="120" cy="120" r="22" fill="#5B2549" opacity=".85"/><g class="turn"><circle cx="120" cy="120" r="112" fill="none" stroke="#5B2549" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M120 8l9 6-9 6" fill="none" stroke="#5B2549" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
         <div class="txt"><h3>בלי כלים</h3><p>מבריגים ביד על הצינור הקיים. בלי אינסטלטור ובלי לשנות את המקלחת.<sup>*</sup></p></div>
       </article>
     </div>
@@ -444,7 +473,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 
   <section class="sec">
     <div class="w">
-      <div class="head"><h2 class="rv">למה Velvet Rain</h2><p class="lead rv">שמונה סיבות קטנות שמצטברות למקלחת אחרת.</p></div>
+      <div class="head"><h2 class="rv">למה Velvet Rain</h2><p class="lead rv">שש סיבות קטנות שמצטברות למקלחת אחרת.</p></div>
       <div class="ben" data-ben></div>
     </div>
   </section>
@@ -456,13 +485,15 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 
   <section class="sec">
     <div class="w kit-g">
-      <div class="kit-stage rv"><div class="glow"></div><div class="prod" data-prod></div></div>
+      <div class="kit-stage rv slot" data-img="images/starter-kit.jpg" data-alt="ערכת הפתיחה של Velvet Rain: ראש המקלחת ומחסנית ריח אחת" style="--ar:4/5"><div class="glow"></div><div class="prod" data-prod></div></div>
       <div class="rv">
         <h2>ערכת הפתיחה</h2>
         <div class="price"><small>₪</small>149</div>
         <p class="lead">ראש מקלחת ומחסנית ריח לבחירה.</p>
         <dl class="facts"><div><dt>בקופסה</dt><dd>ראש מקלחת ידני</dd></div><div><dt>ריח</dt><dd>מחסנית אחת לבחירה</dd></div><div><dt>הוראות</dt><dd>בעברית</dd></div></dl>
-        <a class="btn" href="#product"><span>לפרטים ולהזמנה</span><i>←</i></a>
+        <div class="chips kit-chips" data-chips role="group" aria-label="בחירת ריח לערכה"></div>
+        <a class="btn" href="#product"><span>להזמנה עכשיו · ₪149</span><i>←</i></a>
+        <!-- reviews: real buyer quotes go here once there are real orders. None yet, so nothing is shown. -->
         <ul class="perks"><li>משלוח חינם<sup>*</sup></li><li>14 יום ניסיון<sup>*</sup></li><li>אשראי, Bit ו-Apple Pay<sup>*</sup></li></ul>
       </div>
     </div>
@@ -479,10 +510,11 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
     <div class="w refill-g">
       <div class="rv">
         <h2>הריח לא נגמר</h2>
-        <p class="lead" style="margin:26px 0 30px;color:#5e4a56">שלוש מחסניות ב-₪69, נשלחות אליך אוטומטית. בוחרים ריחות, ומבטלים מתי שרוצים.<sup>*</sup></p>
-        <a class="link" href="#subscription">איך המנוי עובד</a>
+        <p class="lead" style="margin:26px 0 22px;color:#5A4652">שלוש מחסניות ב-₪69, נשלחות אליך אוטומטית. בוחרים ריחות, ומבטלים מתי שרוצים.<sup>*</sup></p>
+        <p class="per">₪69 לשלוש · כ-₪23 למחסנית<sup>*</sup></p>
+        <a class="btn light sm" href="#subscription"><span>לבחירת 3 ריחות</span><i>←</i></a>
       </div>
-      <div class="fan rv"><div data-vial="2"></div><div data-vial="0"></div><div data-vial="3"></div></div>
+      <div class="fan rv slot" data-img="images/subscription-trio.jpg" data-alt="שלוש מחסניות ריח שמגיעות במנוי" style="--ar:3/2"><div data-vial="2"></div><div data-vial="0"></div><div data-vial="3"></div></div>
     </div>
   </section>
 
@@ -497,14 +529,15 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 <div data-v="product" data-tone="light">
   <section class="intro" style="padding-bottom:clamp(64px,8vw,120px)">
     <div class="w pgrid">
-      <div class="pstage"><div class="glow"></div><div class="prod" data-prod></div></div>
+      <div class="pstage slot" data-img="images/starter-kit.jpg" data-alt="ערכת הפתיחה של Velvet Rain: ראש המקלחת ומחסנית ריח אחת" style="--ar:4/5" data-eager><div class="glow"></div><div class="prod" data-prod></div></div>
       <div class="pinfo">
         <span class="tag" style="color:var(--mute)">Velvet Rain · starter kit</span>
         <h1 style="margin-top:22px">ערכת הפתיחה</h1>
         <div class="price"><small>₪</small>149</div>
         <p class="lead">ראש מקלחת ידני ומחסנית ריח אחת. בחרו ריח:</p>
-        <div class="chips" id="chips" role="group" aria-label="בחירת ריח"></div>
-        <button class="btn" id="order"><span>להזמנה</span><i>←</i></button>
+        <div class="chips" id="chips" data-chips role="group" aria-label="בחירת ריח"></div>
+        <button class="btn" id="order"><span>להזמנה עכשיו · ₪149</span><i>←</i></button>
+        <!-- reviews: real buyer quotes go here once there are real orders. None yet, so nothing is shown. -->
         <p class="note" id="orderNote" aria-live="polite"></p>
         <ul class="perks" style="margin-top:6px"><li>משלוח חינם<sup>*</sup></li><li>14 יום ניסיון<sup>*</sup></li><li>אשראי, Bit ו-Apple Pay<sup>*</sup></li></ul>
         <dl class="facts wide" style="margin-top:32px"><div><dt>התקנה</dt><dd>ביד, בפחות מדקה<sup>*</sup></dd></div><div><dt>חיבור</dt><dd>½ אינץ׳ סטנדרטי<sup>*</sup></dd></div><div><dt>מחסנית</dt><dd>מתחלפת בלי כלים<sup>*</sup></dd></div><div><dt>ידית</dt><dd>שקופה, רואים את הריח</dd></div></dl>
@@ -575,7 +608,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
   <section class="intro blush">
     <div class="w">
       <h1 class="rv">הריח לא נגמר.</h1>
-      <p class="lead rv" style="color:#5e4a56">מנוי מחסניות שמגיע אליך לבד, בקצב שמתאים לך.</p>
+      <p class="lead rv" style="color:#5A4652">מנוי מחסניות שמגיע אליך לבד, בקצב שמתאים לך.</p>
     </div>
   </section>
   <section class="sec">
@@ -586,8 +619,9 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
           <h2>שלוש מחסניות</h2>
           <div class="price"><small>₪</small>69</div>
           <p class="lead">בכל משלוח, בריחות שבחרת.</p>
+          <p class="per on">כ-₪23 למחסנית<sup>*</sup></p>
         </div>
-        <div class="fan"><div data-vial="1"></div><div data-vial="3"></div><div data-vial="2"></div></div>
+        <div class="fan slot" data-img="images/subscription-trio.jpg" data-alt="שלוש מחסניות ריח שמגיעות במנוי" style="--ar:3/2"><div data-vial="1"></div><div data-vial="3"></div><div data-vial="2"></div></div>
       </div>
     </div>
   </section>
@@ -688,16 +722,18 @@ const scents=[
  ["פריחה רכה","Soft Bloom","פרחוני ועדין, עם נגיעה של משי.","לערב","#DE9DB6","#F6E4EB","BLM"]
 ];
 
-/* ---- drawn product ---- */
+/* ---- drawn product: open-ring head, clear handle with the scent cartridge ---- */
 let uid=0;
+const ring=(cx,cy,R1,R2)=>`M${cx-R1} ${cy}a${R1} ${R1} 0 1 0 ${R1*2} 0a${R1} ${R1} 0 1 0 ${-R1*2} 0zM${cx-R2} ${cy}a${R2} ${R2} 0 1 1 ${R2*2} 0a${R2} ${R2} 0 1 1 ${-R2*2} 0z`;
 const prodSVG=()=>{
  const k='p'+(uid++);
  let noz='';
- [[0,1],[18,6],[36,12],[54,18],[72,24],[90,30]].forEach(([r,n])=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(r/18)*.26;noz+=`<circle cx="${(160+r*Math.cos(a)).toFixed(1)}" cy="${(160+r*Math.sin(a)).toFixed(1)}" r="3.3"/>`}});
+ [[86,22],[99,26],[112,30]].forEach(([r,n],q)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+q*.11;noz+=`<circle cx="${(160+r*Math.cos(a)).toFixed(1)}" cy="${(160+r*Math.sin(a)).toFixed(1)}" r="2.7"/>`}});
  let beads='';for(let y=410,j=0;y<612;y+=15,j++){[153,167].forEach((x,q)=>{if((j+q)%2===0)beads+=`<circle cx="${x}" cy="${y}" r="3.6"/>`})}
- return `<svg viewBox="-40 0 400 790" role="img" aria-label="ראש המקלחת של Velvet Rain, עם מחסנית ריח בידית השקופה">
+ return `<svg viewBox="-40 0 400 790" role="img" aria-label="ראש המקלחת של Velvet Rain: טבעת פתוחה עם חורי ריסוס, וידית שקופה עם מחסנית ריח">
 <defs>
 <linearGradient id="ring${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#E9DCE3"/><stop offset=".8" stop-color="#B49CAA"/><stop offset="1" stop-color="#E6D8DF"/></linearGradient>
+<linearGradient id="lip${k}" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#D9C9D2"/><stop offset="1" stop-color="#9F8795"/></linearGradient>
 <radialGradient id="face${k}" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F2EBEE"/><stop offset="1" stop-color="#D8C8D0"/></radialGradient>
 <linearGradient id="body${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C7B3BF"/><stop offset=".3" stop-color="#fff"/><stop offset=".62" stop-color="#F1E9ED"/><stop offset="1" stop-color="#B7A1AE"/></linearGradient>
 <linearGradient id="chr${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A7180"/><stop offset=".35" stop-color="#F7EFF3"/><stop offset=".7" stop-color="#A68E9B"/><stop offset="1" stop-color="#E6DAE0"/></linearGradient>
@@ -705,7 +741,7 @@ const prodSVG=()=>{
 <linearGradient id="lq${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".3" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
 </defs>
 <g transform="rotate(-9 160 420)">
-<path d="M130 262h60l-5 86h-50z" fill="url(#body${k})"/>
+<path d="M132 280h56l-4 68h-48z" fill="url(#body${k})"/>
 <rect x="124" y="330" width="72" height="424" rx="36" fill="url(#body${k})"/>
 <rect x="134" y="348" width="7" height="384" rx="3.5" fill="#fff" opacity=".6"/>
 <rect x="121" y="352" width="78" height="13" rx="6.5" fill="url(#chr${k})"/>
@@ -717,11 +753,13 @@ const prodSVG=()=>{
 <rect x="121" y="652" width="78" height="13" rx="6.5" fill="url(#chr${k})"/>
 <text x="160" y="712" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2" fill="#9A8491">VR</text>
 <rect x="140" y="750" width="40" height="26" rx="6" fill="url(#chr${k})"/>
-<circle cx="160" cy="160" r="134" fill="url(#ring${k})"/>
-<circle cx="160" cy="160" r="117" fill="url(#face${k})"/>
-<circle cx="160" cy="160" r="117" fill="none" stroke="#5B2549" stroke-opacity=".07" stroke-width="6"/>
+<path d="${ring(160,160,134,64)}" fill="url(#ring${k})" fill-rule="evenodd"/>
+<path d="${ring(160,160,122,76)}" fill="url(#face${k})" fill-rule="evenodd"/>
+<path d="${ring(160,160,76,64)}" fill="url(#lip${k})" fill-rule="evenodd"/>
+<circle cx="160" cy="160" r="64" fill="none" stroke="#5B2549" stroke-opacity=".18" stroke-width="2"/>
+<circle cx="160" cy="160" r="122" fill="none" stroke="#5B2549" stroke-opacity=".07" stroke-width="5"/>
 <g fill="#B9A3B0">${noz}</g>
-<path d="M66 92a120 120 0 0 1 70-62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+<path d="M58 104a120 120 0 0 1 74-74" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
 </g></svg>`};
 
 /* ---- drawn cartridge ---- */
@@ -749,41 +787,58 @@ $$('[data-prod]').forEach(el=>el.innerHTML=prodSVG());
 const fillVials=root=>root.querySelectorAll('[data-vial]').forEach(el=>{if(!el.firstChild)el.innerHTML=vialSVG(+el.dataset.vial)});
 
 /* home shelf */
-$('[data-shelf]').innerHTML=scents.map(([h,l,d,,c],i)=>`<a class="sv rv" href="#scents" style="--c:${c}"><div class="v" data-vial="${i}"></div><h3>${h}</h3><span class="mono">${l}</span><p>${d}</p></a>`).join('');
+const scentImg=[["scent-lavender.jpg","מחסנית ערב לבנדר ליד ענפי לבנדר ואדים"],["scent-citrus.jpg","מחסנית בוקר הדרים ליד קליפות תפוז ועלים"],["scent-eucalyptus.jpg","מחסנית אקליפטוס ליד עלים ירוקים טריים"],["scent-blossom.jpg","מחסנית פריחה רכה ליד עלי כותרת ורודים"]];
+const sAttr=i=>`data-img="images/${scentImg[i][0]}" data-alt="${scentImg[i][1]}" style="--ar:3/4"`;
+$('[data-shelf]').innerHTML=scents.map(([h,l,d,,c],i)=>`<a class="sv rv" href="#scents" style="--c:${c}"><div class="v slot" ${sAttr(i)}><div data-vial="${i}"></div></div><h3>${h}</h3><span class="mono">${l}</span><p>${d}</p></a>`).join('');
 
 /* scents page */
-$('#bands').innerHTML=scents.map(([h,l,d,w,c,t],i)=>`<section class="band" id="band${i}" style="--c:${c};--t:${t}"><div class="w"><div class="orb rv"><div data-vial="${i}"></div></div><div class="rv"><span class="mono">${l}</span><h2>${h}</h2><p class="lead">${d}</p><span class="when">${w}</span></div></div></section>`).join('');
+$('#bands').innerHTML=scents.map(([h,l,d,w,c,t],i)=>`<section class="band" id="band${i}" style="--c:${c};--t:${t}"><div class="w"><div class="orb rv slot" ${sAttr(i)}><div data-vial="${i}"></div></div><div class="rv"><span class="mono">${l}</span><h2>${h}</h2><p class="lead">${d}</p><span class="when">${w}</span></div></div></section>`).join('');
 $('[data-index]').innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" data-go="${i}" style="--c:${c}"><i></i>${h}</button>`).join('');
 $('[data-index]').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$('#band'+b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 fillVials(document);
+
+/* photos: each slot tries its file in images/; until it exists the drawing stays */
+$$('[data-img]').forEach(el=>{
+ const im=document.createElement('img');
+ im.className='photo';im.alt=el.dataset.alt||'';im.decoding='async';
+ if(!el.hasAttribute('data-eager'))im.loading='lazy';
+ im.onload=()=>{if(im.naturalWidth>1)el.classList.add('has-img');else im.remove()};
+ im.onerror=()=>im.remove();
+ im.src=el.dataset.img;el.appendChild(im);
+});
 
 /* scent picker: hero and product page share one choice */
 let pick=0;
 const drawPick=()=>{
  document.documentElement.style.setProperty('--scent',scents[pick][4]);
  $('[data-picker]').innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" data-i="${i}" style="--c:${c}" aria-pressed="${i===pick}"><i></i>${h}</button>`).join('');
- $('#chips').innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" class="chip" data-i="${i}" style="--c:${c}" aria-pressed="${i===pick}"><i></i>${h}</button>`).join('');
+ $$('[data-chips]').forEach(el=>el.innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" class="chip" data-i="${i}" style="--c:${c}" aria-pressed="${i===pick}"><i></i>${h}</button>`).join(''));
  $('[data-now]').textContent=scents[pick][1]+' · '+scents[pick][6];
 };
 const choose=e=>{const b=e.target.closest('[data-i]');if(!b)return;pick=+b.dataset.i;drawPick();$('#orderNote').textContent=''};
 $('[data-picker]').addEventListener('click',choose);
-$('#chips').addEventListener('click',choose);
+$$('[data-chips]').forEach(el=>el.addEventListener('click',choose));
 drawPick();
 $('#order').addEventListener('click',()=>{$('#orderNote').textContent=`זו טיוטה: ההזמנה של "${scents[pick][0]}" עוד לא מחוברת לקופה.`});
 
-/* benefits: title, text (trailing * = waits on supplier or decision) */
+/* benefits: icon, title, text (trailing * = waits on supplier or decision) */
+const ico={
+ thread:'<path d="M12 3.5 19.4 7.75v8.5L12 20.5 4.6 16.25v-8.5z"/><circle cx="12" cy="12" r="3.6"/>',
+ see:'<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/>',
+ spray:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 5.6v.01M12 18.4v.01M5.6 12h.01M18.4 12h.01M7.5 7.5h.01M16.5 16.5h.01M16.5 7.5h.01M7.5 16.5h.01"/>',
+ drop:'<path d="M12 3.2c3.4 4.1 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 2.6-6.5 6-10.6z"/><path d="M9.4 14.6a2.7 2.7 0 0 0 2.6 2.2"/>',
+ hand:'<circle cx="15.5" cy="8.5" r="5"/><circle cx="15.5" cy="8.5" r="2"/><path d="M12.6 12.6 8.4 19"/><path d="M8.4 19c-1.1 1.7-2.8 2.1-4.4 1.4"/>',
+ plain:'<rect x="8.5" y="3" width="7" height="18" rx="3.5"/><path d="M5 19 19 5"/>'
+};
 const bens=[
- ["מתברג ביד, בלי כלים","מסירים את הראש הישן ומבריגים את החדש על אותו צינור. בלי אינסטלטור, בפחות מדקה.*"],
- ["מתאים לחיבור הנפוץ","תבריג ½ אינץ׳, החיבור הסטנדרטי ברוב המקלחות בארץ.*"],
- ["ריח שממלא את החדר","המים עוברים דרך המחסנית, והריח עולה עם האדים בכל המקלחת."],
- ["רואים את המחסנית","הידית שקופה, כך שרואים איזה ריח בפנים ומתי הגיע הזמן להחליף."],
- ["מחליפים בשניות","פותחים את הידית, מחליפים מחסנית וסוגרים. בלי לפרק את הראש.*"],
- ["פיזור מים צפוף","חורי ריסוס זעירים נותנים תחושה של זרם מלא. התחושה תלויה בלחץ המים בבית.*"],
- ["בלי מים נוספים","תחושת הזרם מגיעה מהפיזור, לא מתוספת מים."],
- ["ראש ידני, צינור קיים","מכוונים לאן שרוצים ותולים בחזרה על המתקן שכבר יש לכם.*"]
+ ["thread","מתאים לחיבור הנפוץ","תבריג ½ אינץ׳, החיבור הסטנדרטי ברוב המקלחות בארץ.*"],
+ ["see","רואים את המחסנית","הידית שקופה, כך שרואים איזה ריח בפנים ומתי הגיע הזמן להחליף."],
+ ["spray","פיזור מים צפוף","חורי ריסוס זעירים לאורך הטבעת נותנים תחושה של זרם מלא. התחושה תלויה בלחץ המים בבית.*"],
+ ["drop","בלי מים נוספים","תחושת הזרם מגיעה מהפיזור, לא מתוספת מים."],
+ ["hand","ראש ידני, צינור קיים","מכוונים לאן שרוצים ותולים בחזרה על המתקן שכבר יש לכם.*"],
+ ["plain","גם בלי ריח","בלי מחסנית הוא פשוט ראש מקלחת ידני ונעים, לימים שרוצים רק מים.*"]
 ];
-const sc=["#9C84C4","#EFAE78","#8DB7A2","#DE9DB6"];
-$$('[data-ben]').forEach(el=>el.innerHTML=bens.map(([h,t],i)=>`<div class="rv" style="--c:${sc[i%4]}"><i></i><h3>${h}</h3><p>${t.replace(/\*$/,'<sup>*</sup>')}</p></div>`).join(''));
+$$('[data-ben]').forEach(el=>el.innerHTML=bens.map(([k,h,t])=>`<div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg><h3>${h}</h3><p>${t.replace(/\*$/,'<sup>*</sup>')}</p></div>`).join(''));
 
 /* comparison: feature, regular head, Velvet Rain; y = yes for us */
 const cmp=[
