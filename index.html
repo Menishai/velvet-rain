@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Rain, טיוטת אתר</title>
+<meta name="claude:search" content="Draft Hebrew website for Velvet Rain, a handheld shower head with a scent cartridge in the handle. Seven pages: home, product with a live scent picker, scents, refill subscription, brand story, FAQ with shipping and returns, and contact. Aubergine, blush and porcelain palette, IBM Plex Sans Hebrew with a mono label layer, drawn product and cartridge illustrations that change colour with the chosen scent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Design system ===== */
+:root{
+ color-scheme:light;
+ /* colour */
+ --ink:#24101D;      /* aubergine black: text, dark sections */
+ --ink-2:#1A0914;    /* footer */
+ --plum:#5B2549;     /* brand */
+ --blush:#EBCFDA;
+ --rose:#F4E4EA;
+ --mist:#F2EEEC;     /* base */
+ --paper:#FBF9F8;
+ --mute:#76626E;
+ --on-dark:#F6EEF2;
+ --on-dark-2:#C9B2BF;
+ --scent:#9C84C4;    /* set by the scent picker */
+ /* type */
+ --f:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ /* space: 4 8 12 16 24 32 48 64 96 128 */
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+ --sec:clamp(96px,11vw,168px);
+ --r:28px;
+ --ease:cubic-bezier(.2,.7,.1,1);
+ --lift:0 1px 0 #ffffffb3 inset,0 30px 60px -34px #24101d55;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.7 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:var(--grain);opacity:.05;mix-blend-mode:multiply}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-weight:300;letter-spacing:-.025em;line-height:1}
+h1{font-size:clamp(50px,8vw,114px)}
+h2{font-size:clamp(38px,5.4vw,80px);line-height:1.04}
+h3{font-size:clamp(21px,1.9vw,26px);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+sup{font-family:var(--m);font-size:.5em;color:var(--plum);margin-inline-start:2px;opacity:.8}
+.dk sup,.ink sup{color:var(--blush)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--scent);outline-offset:4px;border-radius:6px}
+.w{max-width:1320px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.sec{padding-block:var(--sec)}
+.tight{padding-top:0}
+.lead{font-size:clamp(18px,1.6vw,21px);font-weight:300;line-height:1.6;max-width:36ch;color:var(--mute)}
+.dk .lead,.ink .lead{color:var(--on-dark-2)}
+.mono{font:400 13px/1.4 var(--m);letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.ink{background:var(--ink);color:var(--on-dark)}
+.rose{background:var(--rose)}
+.blush{background:var(--blush)}
+.paper{background:var(--paper)}
+em{font-style:normal;color:var(--plum)}
+
+/* buttons */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:16px;transition:color .45s var(--ease),transform .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blush);transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s var(--ease)}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:active{transform:scale(.98)}
+.btn i{font-style:normal;transition:transform .45s var(--ease)}
+.btn:hover i{transform:translateX(-6px)}
+.btn.light{background:var(--paper);color:var(--ink)}
+.btn.light::before{background:var(--blush)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .45s var(--ease)}
+.link:hover{background-size:100% 1px}
+.link::after{content:"←";margin-inline-start:10px;transition:transform .45s var(--ease)}
+.link:hover::after{transform:translateX(-5px)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease),translate .6s var(--ease),background .5s}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== Header ===== */
+.top{position:fixed;inset:0 0 auto;z-index:50;color:var(--ink);transition:background .4s,color .4s,box-shadow .4s}
+.top .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:block;height:38px}
+.logo img{height:38px;width:auto;display:block}
+.logo .lg-d{display:none}
+.top.dk{color:var(--on-dark)}
+.top.dk .lg-d{display:block}.top.dk .lg-l{display:none}
+.top.solid{background:#f2eeecdf;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:var(--ink);box-shadow:0 1px 0 #24101d0f}
+.top.solid .lg-d{display:none}.top.solid .lg-l{display:block}
+.menu{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+.menu a:not(.btn){position:relative;padding-block:8px;opacity:.78;transition:opacity .3s}
+.menu a:not(.btn)::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
+.menu a:not(.btn):hover,.menu a.on{opacity:1}
+.menu a:not(.btn):hover::after,.menu a.on::after{transform:scaleX(1)}
+.menu .btn{min-height:44px;padding:0 22px;font-size:15px}
+.top.dk:not(.solid) .menu .btn{background:var(--paper);color:var(--ink)}
+.burger{display:none;width:48px;height:48px;position:relative}
+.burger i{position:absolute;inset-inline:12px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .4s var(--ease)}
+.burger i:first-child{top:19px}.burger i:last-child{top:28px}
+.open .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.open .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+@media(max-width:1000px){
+ .burger{display:block}
+ .menu{position:fixed;inset:76px 0 0;background:var(--ink);color:var(--on-dark);flex-direction:column;align-items:stretch;gap:0;padding:24px clamp(20px,4vw,56px) 40px;font-size:clamp(30px,8vw,44px);font-weight:300;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+ .menu a:not(.btn){opacity:1;padding-block:10px}
+ .menu a:not(.btn)::after{display:none}
+ .menu .btn{margin-top:28px;justify-content:center;min-height:58px;font-size:17px;background:var(--paper);color:var(--ink)}
+ .top.open{background:var(--ink);color:var(--on-dark);backdrop-filter:none;box-shadow:none}
+ .top.open .lg-d{display:block}.top.open .lg-l{display:none}
+ .open .menu{opacity:1;visibility:visible}
+}
+
+/* ===== Views ===== */
+main>[data-v]{display:none}
+main>[data-v].on{display:block;animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0}}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--on-dark);min-height:100svh;display:flex;align-items:center;padding:120px 0 72px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 100% 0%,#5b254999,transparent 70%),radial-gradient(50% 50% at 0% 100%,#3d1630,transparent 70%)}
+.glow{position:absolute;width:min(90vw,900px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--scent) 55%,transparent),transparent 62%);filter:blur(40px);opacity:.55;transition:background .8s;animation:breathe 14s ease-in-out infinite alternate}
+.hero .glow{left:-12vw;top:8vh}
+@keyframes breathe{to{transform:translate(4vw,-3vh) scale(1.12)}}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-140px;width:1px;height:120px;background:linear-gradient(transparent,#ebcfda);opacity:.22;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 280px))}}
+.hero-g{position:relative;display:grid;gap:48px;width:100%;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--m);color:var(--on-dark-2);direction:ltr}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--scent);box-shadow:0 0 0 4px color-mix(in srgb,var(--scent) 25%,transparent);transition:background .6s}
+.hero h1{margin:28px 0 30px}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--blush)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:44px}
+.hfacts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:40px 0 0;padding:0;list-style:none;color:var(--on-dark-2);font-size:14px}
+.hfacts li{display:inline-flex;align-items:center;gap:10px}
+.hfacts li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--blush)}
+.stage{position:relative;display:grid;justify-items:center}
+.plate{position:absolute;width:min(100%,520px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-56%);border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff1f,#ffffff05 60%,transparent 70%)}
+.prod{position:relative;height:var(--ph,600px);aspect-ratio:400/790;filter:drop-shadow(0 40px 40px #12050e66)}
+.prod svg{display:block;width:100%;height:100%;overflow:visible}
+.prod .cart{fill:var(--scent);transition:fill .7s var(--ease)}
+.stage .prod{--ph:min(66svh,620px);animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-14px)}}
+.picker{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px;padding:6px;border-radius:24px;background:#ffffff0d;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);width:min(100%,460px)}
+.picker button{display:grid;justify-items:center;gap:8px;padding:12px 4px 10px;border-radius:18px;font-size:13px;line-height:1.2;color:var(--on-dark-2);transition:background .35s,color .35s}
+.picker button i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
+.picker button:hover i{transform:scale(1.15)}
+.picker button[aria-pressed=true]{background:#ffffff14;color:var(--on-dark)}
+.picker button[aria-pressed=true] i{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+.now{margin-top:14px;color:var(--on-dark-2);text-align:center;min-height:1.4em}
+
+/* ===== Statement ===== */
+.statement .big{font-size:clamp(32px,4.4vw,66px);font-weight:300;line-height:1.18;letter-spacing:-.02em;max-width:21ch}
+.statement .w{display:grid;gap:40px}
+
+/* ===== Bento ===== */
+.bento{display:grid;gap:16px}
+.pn{position:relative;overflow:hidden;border-radius:var(--r);padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:360px;box-shadow:var(--lift);transition:translate .6s var(--ease)}
+.pn:hover{translate:0 -4px}
+.pn .txt p{margin-top:10px;max-width:34ch;color:var(--mute)}
+.pn.ink .txt p{color:var(--on-dark-2)}
+.vis{position:relative;flex:1;min-height:200px;display:grid;place-items:center}
+.steam-v svg{width:min(100%,340px);height:auto;overflow:visible}
+.steam-v .wisp{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;opacity:0;filter:blur(5px);animation:rise 6s ease-in-out infinite}
+.steam-v .wisp:nth-child(2){animation-delay:2s}.steam-v .wisp:nth-child(3){animation-delay:4s}
+@keyframes rise{0%{opacity:0;transform:translateY(40px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-60px)}}
+.steam-v .bloom{position:absolute;bottom:0;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--scent) 70%,transparent),transparent 65%);filter:blur(20px);transition:background .8s}
+.swap-v{display:flex;align-items:flex-end;justify-content:center;gap:22px}
+.swap-v [data-vial]{width:74px}
+.swap-v [data-vial]:last-child{animation:swap 4.8s var(--ease) infinite}
+@keyframes swap{0%,30%{transform:none}45%,70%{transform:translateY(-34px) rotate(6deg)}85%,100%{transform:none}}
+.thread-v svg{width:min(100%,230px);height:auto}
+.thread-v .turn{transform-origin:120px 120px;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+
+/* ===== Shelf (scents) ===== */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.head p{max-width:38ch}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;margin-top:clamp(48px,6vw,88px)}
+.sv{position:relative;display:block;text-align:center;padding:24px 8px 8px;border-radius:var(--r);transition:background .5s}
+.sv:hover{background:#ffffff08}
+.sv .v{position:relative;width:min(42%,104px);margin:0 auto 26px;transition:transform .7s var(--ease)}
+.sv .v::before{content:"";position:absolute;inset:20% -60%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 65%);filter:blur(18px);opacity:.45;transition:opacity .6s}
+.sv:hover .v{transform:translateY(-14px) rotate(-4deg)}
+.sv:hover .v::before{opacity:.85}
+.sv .mono{display:block;color:var(--on-dark-2);margin-top:6px}
+.sv p{color:var(--on-dark-2);font-size:15px;margin:12px auto 0;max-width:26ch}
+[data-vial] svg{display:block;width:100%;height:auto;position:relative;filter:drop-shadow(0 24px 22px #0e030a40)}
+
+/* ===== Kit ===== */
+.kit-g{display:grid;gap:clamp(40px,6vw,96px);align-items:center}
+.kit-stage{position:relative;border-radius:calc(var(--r) + 12px);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 55% at 50% 38%,#fff,transparent 70%),var(--rose);box-shadow:var(--lift)}
+.kit-stage .glow{width:120%;left:-10%;top:30%;opacity:.45}
+.kit-stage .prod,.pstage .prod{position:absolute;top:7%;height:87%;left:50%;transform:translateX(-50%)}
+.price{display:flex;align-items:flex-start;gap:6px;font-size:clamp(92px,12vw,176px);font-weight:200;letter-spacing:-.05em;line-height:.9;margin:28px 0 18px;direction:ltr;justify-content:flex-end}
+.price small{font-size:.26em;font-weight:400;letter-spacing:0;margin-top:.35em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:36px 0 40px}
+.facts div{background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:var(--lift)}
+.facts dt{font:400 12.5px/1.3 var(--m);color:var(--mute)}
+.facts dd{margin-top:6px;font-weight:500;font-size:15px;line-height:1.35}
+
+/* ===== Refills ===== */
+.refill-g{display:grid;gap:56px;align-items:center}
+.fan{position:relative;height:clamp(300px,34vw,440px);display:flex;justify-content:center;align-items:flex-end}
+.fan [data-vial]{width:clamp(80px,9vw,118px);margin-inline:-10px;transition:transform .8s var(--ease)}
+.fan [data-vial]:nth-child(1){transform:rotate(9deg) translateY(10px)}
+.fan [data-vial]:nth-child(3){transform:rotate(-9deg) translateY(10px)}
+.fan:hover [data-vial]:nth-child(1){transform:rotate(14deg) translate(14px,4px)}
+.fan:hover [data-vial]:nth-child(3){transform:rotate(-14deg) translate(-14px,4px)}
+.fan:hover [data-vial]:nth-child(2){transform:translateY(-16px)}
+
+/* ===== CTA ===== */
+.cta{position:relative;overflow:hidden;text-align:center}
+.cta .glow{left:50%;top:50%;transform:translate(-50%,-50%);animation:none;opacity:.35}
+.cta .w{position:relative}
+.cta h2{max-width:13ch;margin:0 auto 44px;font-size:clamp(42px,6.4vw,96px)}
+
+/* ===== Benefits ===== */
+.ben{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:clamp(40px,5vw,72px)}
+.ben>div{background:var(--paper);border-radius:24px;padding:28px 26px 30px;box-shadow:var(--lift);transition:translate .6s var(--ease)}
+.ben>div:hover{translate:0 -4px}
+.ben i{display:block;width:30px;height:30px;border-radius:50%;margin-bottom:36px;background:radial-gradient(circle at 35% 35%,#fff9,transparent 60%),var(--c)}
+.ben h3{font-size:19px}
+.ben p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--mute)}
+.rose .ben>div{background:#ffffffb3}
+
+/* ===== Compare ===== */
+.cmp{margin-top:clamp(40px,5vw,72px);display:grid;gap:8px}
+.cmp .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr) minmax(0,.75fr);align-items:center;gap:12px;min-height:64px;padding:10px clamp(16px,2.4vw,28px);border-radius:18px;background:var(--paper)}
+.cmp .row.hd{background:none;min-height:auto;padding-block:0 6px;font:400 13px/1.3 var(--m);color:var(--mute)}
+.cmp .row.hd span:last-child{color:var(--plum);font-weight:500}
+.cmp .row>span:first-child{font-weight:500;font-size:clamp(15px,1.4vw,17px);line-height:1.35}
+.cmp .row>span:not(:first-child){font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.cmp .row>span.y{color:var(--ink);font-weight:500}
+.cmp .row>span.y::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--scent);transition:background .6s}
+.cmp .row.hl{background:var(--ink);color:var(--on-dark)}
+.cmp .row.hl>span:not(:first-child){color:var(--on-dark-2)}
+.cmp .cap{margin-top:14px;font-size:15px;color:var(--mute);max-width:60ch}
+
+/* ===== Perks ===== */
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.perks li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#ffffffa6;font-size:14px;font-weight:500}
+.perks li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--plum)}
+.facts.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ===== Inner page intro ===== */
+.intro{position:relative;overflow:hidden;padding:calc(76px + clamp(64px,9vw,132px)) 0 clamp(64px,8vw,120px)}
+.intro .w{position:relative;display:grid;gap:28px;align-items:end}
+.intro h1{max-width:12ch}
+.intro .glow{right:-30vw;top:-20vw;opacity:.4}
+
+/* ===== Product page ===== */
+.pgrid{display:grid;gap:40px;align-items:start}
+.pstage{position:relative;border-radius:calc(var(--r) + 12px);overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(70% 55% at 50% 38%,#fff,transparent 70%),var(--rose);box-shadow:var(--lift)}
+.pstage .glow{width:120%;left:-10%;top:28%;opacity:.5}
+.pinfo h1{font-size:clamp(46px,6vw,88px)}
+.pinfo .price{justify-content:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 20px;border-radius:999px;background:var(--paper);font-weight:500;font-size:15px;box-shadow:var(--lift);transition:background .35s,color .35s,transform .35s var(--ease)}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.note{margin-top:18px;font-size:15px;color:var(--mute);min-height:1.6em}
+.steps{display:grid;gap:16px;margin-top:clamp(48px,6vw,80px)}
+.step{background:var(--paper);border-radius:var(--r);padding:clamp(28px,3vw,40px);box-shadow:var(--lift);transition:translate .6s var(--ease)}
+.step:hover{translate:0 -4px}
+.step .n{display:block;font-size:clamp(64px,6vw,96px);font-weight:200;line-height:1;color:var(--plum);letter-spacing:-.04em;margin-bottom:28px}
+.step p{margin-top:10px;color:var(--mute);max-width:32ch}
+.rose .step,.blush .step{background:#ffffffb3}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:clamp(40px,5vw,64px)}
+.specs div{background:#ffffff0a;border-radius:20px;padding:24px 26px 26px}
+.specs dt{font:400 12.5px/1.3 var(--m);color:var(--on-dark-2)}
+.specs dd{margin-top:14px;font-size:clamp(22px,2vw,28px);font-weight:300;line-height:1.25}
+.honest{display:grid;gap:32px;align-items:end}
+
+/* ===== Scents page ===== */
+.index{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.index button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:#ffffff10;color:var(--on-dark);font-size:15px;transition:background .3s}
+.index button:hover{background:#ffffff22}
+.index i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.band{position:relative;overflow:hidden;padding-block:clamp(72px,9vw,140px);background:var(--t)}
+.band .w{display:grid;gap:40px;align-items:center}
+.band .orb{position:relative;justify-self:center;width:min(78vw,440px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#ffffffcc,color-mix(in srgb,var(--c) 45%,#fff) 62%,color-mix(in srgb,var(--c) 70%,#fff))}
+.band .orb [data-vial]{width:30%;transform:rotate(-6deg);transition:transform .8s var(--ease)}
+.band:hover .orb [data-vial]{transform:rotate(0) translateY(-10px)}
+.band h2{font-size:clamp(46px,6.6vw,96px);margin:14px 0 22px}
+.band .lead{color:#4d3c46}
+.band .mono{color:var(--mute)}
+.when{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:40px;padding:0 18px;border-radius:999px;background:#ffffffb3;font-weight:500;font-size:15px}
+.when::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* ===== Subscription ===== */
+.sub-card{position:relative;overflow:hidden;border-radius:calc(var(--r) + 12px);background:var(--ink);color:var(--on-dark);padding:clamp(32px,5vw,72px);display:grid;gap:40px;align-items:center;box-shadow:0 40px 80px -40px #24101d99}
+.sub-card .glow{left:-20%;top:-10%;opacity:.5}
+.sub-card .fan{height:clamp(260px,28vw,360px)}
+.sub-card .price{color:var(--on-dark)}
+
+/* ===== About ===== */
+.story{display:grid;gap:48px;align-items:center}
+.story-art{position:relative;border-radius:calc(var(--r) + 12px);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,var(--plum),var(--ink));display:grid;place-items:center}
+.story-art .glow{width:130%;left:-15%;top:20%;opacity:.6}
+.story-art .steam-v{position:relative;width:70%}
+.story .quote{font-size:clamp(26px,3vw,42px);font-weight:300;line-height:1.35;letter-spacing:-.015em}
+.values{display:grid;gap:16px}
+.values>div{background:#ffffff0a;border-radius:var(--r);padding:clamp(28px,3vw,44px)}
+.values .dot{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:56px;background:radial-gradient(circle at 35% 35%,#fff8,transparent 60%),var(--c)}
+.values p{margin-top:10px;color:var(--on-dark-2);max-width:30ch}
+
+/* ===== FAQ ===== */
+.faq-g{display:grid;gap:40px}
+.faq-g h2{font-size:clamp(32px,3.6vw,52px)}
+.qa details{background:var(--paper);border-radius:22px;margin-bottom:10px;padding:0 clamp(20px,2.4vw,32px);box-shadow:var(--lift);transition:background .4s}
+.qa details[open]{background:#fff}
+.qa summary{list-style:none;min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-size:clamp(18px,1.6vw,21px);font-weight:500;line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 12v12M12 18h12' stroke='%235B2549' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;transition:transform .45s var(--ease),background-color .3s}
+.qa details[open] summary::after{transform:rotate(45deg);background-color:var(--blush)}
+.qa details p{padding:0 0 30px;color:var(--mute);max-width:60ch}
+.ship{margin-top:clamp(64px,8vw,112px)}
+
+/* ===== Contact ===== */
+.contact{display:grid;gap:12px}
+.contact>div{background:#ffffff0a;border-radius:var(--r);padding:clamp(28px,3vw,44px);transition:background .4s}
+.contact>div:hover{background:#ffffff12}
+.contact h3{font:400 13px/1.3 var(--m);color:var(--on-dark-2);letter-spacing:.02em}
+.contact p{margin-top:40px;font-size:clamp(22px,2.2vw,30px);font-weight:300;line-height:1.3;word-break:break-word}
+
+/* ===== Footer ===== */
+.foot{background:var(--ink-2);color:var(--on-dark-2);padding:clamp(72px,8vw,112px) 0 40px;font-size:15px}
+.foot .w{display:grid;gap:48px}
+.foot img{height:60px;width:auto}
+.foot .tagline{margin-top:20px;max-width:28ch;color:var(--on-dark)}
+.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.foot nav a{display:inline-flex;min-height:40px;align-items:center;transition:color .3s}
+.foot nav a:hover{color:var(--on-dark)}
+.foot small{display:block;font-size:13px;line-height:1.6;opacity:.75}
+.foot small+small{margin-top:12px}
+
+@media(max-width:759px){
+ .facts,.facts.wide{grid-template-columns:1fr;gap:8px}
+ .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 18px}
+ .facts dd{margin:0;text-align:left}
+}
+/* ===== Desktop ===== */
+@media(min-width:760px){
+ .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .facts{gap:12px}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .values{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .contact{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .foot .w{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(min-width:1000px){
+ .hero-g{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+ .statement .w{grid-template-columns:minmax(0,1fr) minmax(0,.42fr);align-items:end}
+ .bento{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ .bento .pn:first-child{grid-row:span 2;min-height:740px}
+ .kit-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .refill-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .intro .w{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+ .pgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(48px,6vw,96px)}
+ .pstage{position:sticky;top:100px}
+ .pinfo{padding-top:clamp(20px,4vw,64px)}
+ .honest{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .band .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px)}
+ .band:nth-child(even) .orb{order:2}
+ .sub-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .story{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(56px,7vw,112px)}
+ .faq-g{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(48px,6vw,96px)}
+ .faq-g .side{position:sticky;top:120px;align-self:start}
+}
+@media(max-width:999px){
+ .hero{padding-top:112px;min-height:auto}
+ .stage .prod{--ph:min(58svh,460px)}
+ .plate{width:min(90vw,420px)}
+ .bento .pn:first-child{min-height:460px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="w bar">
+    <a class="logo" href="#home" aria-label="Velvet Rain, לדף הבית"><img class="lg-d" src="logo-on-dark.webp" alt="Velvet Rain"><img class="lg-l" src="logo-ink.webp" alt="" aria-hidden="true"></a>
+    <nav class="menu" id="menu" aria-label="ניווט ראשי"></nav>
+    <button class="burger" id="burger" aria-label="תפריט" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div data-v="home" data-tone="dark">
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="rain" data-rain="14"></div>
+    <div class="w hero-g">
+      <div>
+        <span class="tag rv">Velvet Rain · shower ritual</span>
+        <h1 class="rv"><span>המקלחת,</span><span>בריח שבחרת.</span></h1>
+        <p class="lead rv">ראש מקלחת עם מחסנית ריח בתוך הידית. מבריגים ביד, בוחרים ריח, ופותחים מים.</p>
+        <div class="ctas rv"><a class="btn light" href="#product"><span>לערכת הפתיחה</span><i>←</i></a><a class="link" href="#scents">הריחות</a></div>
+        <ul class="hfacts rv"><li>מתברג ביד בפחות מדקה<sup>*</sup></li><li>4 ריחות להתחלה<sup>*</sup></li><li>מחסנית מתחלפת בלי כלים<sup>*</sup></li></ul>
+      </div>
+      <div class="stage">
+        <div class="plate"></div>
+        <div class="prod" data-prod></div>
+        <div class="picker" data-picker role="group" aria-label="בחירת ריח"></div>
+        <p class="now mono" data-now aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec statement">
+    <div class="w">
+      <p class="big rv">עשר דקות ביום שהן <em>רק שלך.</em> מים חמים, אדים, וריח שממלא את החדר.</p>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="w bento">
+      <article class="pn rose rv">
+        <div class="vis steam-v"><div class="bloom"></div><svg viewBox="0 0 300 300" aria-hidden="true"><path class="wisp" d="M110 270c-30-40 30-70 0-120s30-80 10-120"/><path class="wisp" d="M160 280c-30-45 35-75 0-125s30-80 5-125"/><path class="wisp" d="M205 270c-25-40 28-70 2-115s25-70 8-110"/></svg></div>
+        <div class="txt"><h3>ריח שעולה עם האדים</h3><p>המים עוברים דרך המחסנית בידית, והריח מתפזר בכל המקלחת.</p></div>
+      </article>
+      <article class="pn ink rv">
+        <div class="vis swap-v"><div data-vial="1"></div><div data-vial="0"></div></div>
+        <div class="txt"><h3>מחליפים בשנייה</h3><p>ריח מעורר לבוקר ורגוע לערב. פותחים את הידית ומחליפים מחסנית.</p></div>
+      </article>
+      <article class="pn blush rv">
+        <div class="vis thread-v"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="92" fill="#fff" opacity=".55"/><polygon points="120,58 173.7,89 173.7,151 120,182 66.3,151 66.3,89" fill="#F6EEF2"/><circle cx="120" cy="120" r="40" fill="#5B2549" opacity=".12"/><circle cx="120" cy="120" r="22" fill="#5B2549" opacity=".85"/><g class="turn"><circle cx="120" cy="120" r="112" fill="none" stroke="#5B2549" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M120 8l9 6-9 6" fill="none" stroke="#5B2549" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+        <div class="txt"><h3>בלי כלים</h3><p>מבריגים ביד על הצינור הקיים. בלי אינסטלטור ובלי לשנות את המקלחת.<sup>*</sup></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
+      <div class="head"><h2 class="rv">למה Velvet Rain</h2><p class="lead rv">שמונה סיבות קטנות שמצטברות למקלחת אחרת.</p></div>
+      <div class="ben" data-ben></div>
+    </div>
+  </section>
+
+  <section class="sec ink">
+    <div class="w head"><h2 class="rv">ריח לכל רגע ביום</h2><a class="link" href="#scents">לכל הריחות</a></div>
+    <div class="w shelf" data-shelf></div>
+  </section>
+
+  <section class="sec">
+    <div class="w kit-g">
+      <div class="kit-stage rv"><div class="glow"></div><div class="prod" data-prod></div></div>
+      <div class="rv">
+        <h2>ערכת הפתיחה</h2>
+        <div class="price"><small>₪</small>149</div>
+        <p class="lead">ראש מקלחת ומחסנית ריח לבחירה.</p>
+        <dl class="facts"><div><dt>בקופסה</dt><dd>ראש מקלחת ידני</dd></div><div><dt>ריח</dt><dd>מחסנית אחת לבחירה</dd></div><div><dt>הוראות</dt><dd>בעברית</dd></div></dl>
+        <a class="btn" href="#product"><span>לפרטים ולהזמנה</span><i>←</i></a>
+        <ul class="perks"><li>משלוח חינם<sup>*</sup></li><li>14 יום ניסיון<sup>*</sup></li><li>אשראי, Bit ו-Apple Pay<sup>*</sup></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper">
+    <div class="w">
+      <div class="head"><h2 class="rv">ראש מקלחת רגיל, או Velvet Rain</h2><p class="lead rv">רק דברים שאפשר לבדוק בעצמכם.</p></div>
+      <div class="cmp rv" data-cmp></div>
+    </div>
+  </section>
+
+  <section class="sec blush">
+    <div class="w refill-g">
+      <div class="rv">
+        <h2>הריח לא נגמר</h2>
+        <p class="lead" style="margin:26px 0 30px;color:#5e4a56">שלוש מחסניות ב-₪69, נשלחות אליך אוטומטית. בוחרים ריחות, ומבטלים מתי שרוצים.<sup>*</sup></p>
+        <a class="link" href="#subscription">איך המנוי עובד</a>
+      </div>
+      <div class="fan rv"><div data-vial="2"></div><div data-vial="0"></div><div data-vial="3"></div></div>
+    </div>
+  </section>
+
+  <section class="sec ink cta">
+    <div class="glow"></div>
+    <div class="rain" data-rain="10"></div>
+    <div class="w"><h2 class="rv">הרגע הכי טוב ביום מתחיל כאן.</h2><a class="btn light" href="#product"><span>לערכת הפתיחה</span><i>←</i></a></div>
+  </section>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div data-v="product" data-tone="light">
+  <section class="intro" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="w pgrid">
+      <div class="pstage"><div class="glow"></div><div class="prod" data-prod></div></div>
+      <div class="pinfo">
+        <span class="tag" style="color:var(--mute)">Velvet Rain · starter kit</span>
+        <h1 style="margin-top:22px">ערכת הפתיחה</h1>
+        <div class="price"><small>₪</small>149</div>
+        <p class="lead">ראש מקלחת ידני ומחסנית ריח אחת. בחרו ריח:</p>
+        <div class="chips" id="chips" role="group" aria-label="בחירת ריח"></div>
+        <button class="btn" id="order"><span>להזמנה</span><i>←</i></button>
+        <p class="note" id="orderNote" aria-live="polite"></p>
+        <ul class="perks" style="margin-top:6px"><li>משלוח חינם<sup>*</sup></li><li>14 יום ניסיון<sup>*</sup></li><li>אשראי, Bit ו-Apple Pay<sup>*</sup></li></ul>
+        <dl class="facts wide" style="margin-top:32px"><div><dt>התקנה</dt><dd>ביד, בפחות מדקה<sup>*</sup></dd></div><div><dt>חיבור</dt><dd>½ אינץ׳ סטנדרטי<sup>*</sup></dd></div><div><dt>מחסנית</dt><dd>מתחלפת בלי כלים<sup>*</sup></dd></div><div><dt>ידית</dt><dd>שקופה, רואים את הריח</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section class="sec rose">
+    <div class="w">
+      <h2 class="rv">שלושה צעדים, ואז רק ליהנות.</h2>
+      <div class="steps">
+        <div class="step rv"><span class="n">1</span><h3>מבריגים ביד</h3><p>מסירים את הראש הקיים ומבריגים את Velvet Rain על אותו צינור. בלי כלים, בפחות מדקה.<sup>*</sup></p></div>
+        <div class="step rv"><span class="n">2</span><h3>בוחרים ריח</h3><p>מכניסים מחסנית ריח לידית השקופה. היא ננעלת במקום בלחיצה.<sup>*</sup></p></div>
+        <div class="step rv"><span class="n">3</span><h3>פותחים מים</h3><p>הריח עולה עם האדים. כשהוא נחלש, מחליפים מחסנית.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec ink">
+    <div class="w">
+      <h2 class="rv">מה בערכה</h2>
+      <dl class="specs">
+        <div class="rv"><dt>בקופסה</dt><dd>ראש מקלחת ידני</dd></div>
+        <div class="rv"><dt>ריח</dt><dd>מחסנית אחת לבחירה</dd></div>
+        <div class="rv"><dt>להתקנה</dt><dd>אטם גומי<sup>*</sup></dd></div>
+        <div class="rv"><dt>חיבור</dt><dd>תבריג ½ אינץ׳ (G1/2), החיבור הנפוץ בארץ<sup>*</sup></dd></div>
+        <div class="rv"><dt>פני הראש</dt><dd>חורי ריסוס זעירים לפיזור צפוף<sup>*</sup></dd></div>
+        <div class="rv"><dt>ידית</dt><dd>שקופה, עם תא למחסנית</dd></div>
+        <div class="rv"><dt>מחסנית</dt><dd>מתחלפת ביד, משך שימוש בהמשך<sup>*</sup></dd></div>
+        <div class="rv"><dt>צינור ומתקן</dt><dd>משתמשים בקיימים<sup>*</sup></dd></div>
+        <div class="rv"><dt>חומרים</dt><dd>יפורטו לפי נתוני הספק<sup>*</sup></dd></div>
+        <div class="rv"><dt>הוראות</dt><dd>בעברית</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="w">
+      <div class="head"><h2 class="rv">מה זה נותן לך</h2><p class="lead rv">היתרונות, בלי מילים גדולות.</p></div>
+      <div class="ben" data-ben></div>
+    </div>
+  </section>
+  <section class="sec paper">
+    <div class="w">
+      <div class="head"><h2 class="rv">ראש מקלחת רגיל, או Velvet Rain</h2><p class="lead rv">רק דברים שאפשר לבדוק בעצמכם.</p></div>
+      <div class="cmp rv" data-cmp></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="w honest">
+      <h2 class="rv">בלי הבטחות גדולות</h2>
+      <p class="lead rv" style="max-width:40ch;color:var(--ink)">Velvet Rain נבנה בשביל הריח והחוויה. הוא לא מרכך מים, לא מונע אבנית, ולא נועד לטפל בעור או בשיער.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SCENTS ================= -->
+<div data-v="scents" data-tone="dark">
+  <section class="intro ink">
+    <div class="glow"></div>
+    <div class="w">
+      <h1 class="rv">ריח לכל רגע ביום.<sup>*</sup></h1>
+      <div class="rv"><p class="lead">מחסנית אחת לבוקר שמעורר, ואחרת לערב שנרגע. מחליפים לפי מצב הרוח.</p><div class="index" data-index style="margin-top:28px"></div></div>
+    </div>
+  </section>
+  <div id="bands"></div>
+</div>
+
+<!-- ================= SUBSCRIPTION ================= -->
+<div data-v="subscription" data-tone="light">
+  <section class="intro blush">
+    <div class="w">
+      <h1 class="rv">הריח לא נגמר.</h1>
+      <p class="lead rv" style="color:#5e4a56">מנוי מחסניות שמגיע אליך לבד, בקצב שמתאים לך.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="w">
+      <div class="sub-card rv">
+        <div class="glow"></div>
+        <div style="position:relative">
+          <h2>שלוש מחסניות</h2>
+          <div class="price"><small>₪</small>69</div>
+          <p class="lead">בכל משלוח, בריחות שבחרת.</p>
+        </div>
+        <div class="fan"><div data-vial="1"></div><div data-vial="3"></div><div data-vial="2"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec rose">
+    <div class="w">
+      <h2 class="rv">איך זה עובד</h2>
+      <div class="steps">
+        <div class="step rv"><span class="n">1</span><h3>בוחרים ריחות</h3><p>שלושה מאותו ריח, או שילוב לבוקר ולערב.</p></div>
+        <div class="step rv"><span class="n">2</span><h3>בוחרים קצב</h3><p>המחסניות נשלחות אליך בזמן קבוע.<sup>*</sup></p></div>
+        <div class="step rv"><span class="n">3</span><h3>משנים מתי שרוצים</h3><p>מחליפים ריח, דוחים משלוח או מבטלים.<sup>*</sup></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec ink cta">
+    <div class="glow"></div>
+    <div class="w"><h2 class="rv">מתחילים עם ערכת הפתיחה.</h2><a class="btn light" href="#product"><span>לערכת הפתיחה</span><i>←</i></a></div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div data-v="about" data-tone="light">
+  <section class="intro">
+    <div class="w"><h1 class="rv">למה דווקא המקלחת?</h1></div>
+  </section>
+  <section class="sec tight">
+    <div class="w story">
+      <div class="story-art rv"><div class="glow"></div><div class="vis steam-v"><div class="bloom"></div><svg viewBox="0 0 300 300" aria-hidden="true"><path class="wisp" d="M110 270c-30-40 30-70 0-120s30-80 10-120"/><path class="wisp" d="M160 280c-30-45 35-75 0-125s30-80 5-125"/><path class="wisp" d="M205 270c-25-40 28-70 2-115s25-70 8-110"/></svg></div></div>
+      <div class="rv">
+        <p class="quote">המקלחת היא אחד הרגעים היחידים ביום שאין בהם מסך, הודעות או אנשים. רצינו שהרגע הזה ירגיש כמו משהו שבחרת, לא כמו עוד משימה.</p>
+        <p class="lead" style="margin-top:32px">Velvet Rain הוא ראש מקלחת אחד ומחסניות ריח. בלי מכשירים מסובכים ובלי הבטחות שאין לנו איך לעמוד בהן.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec ink">
+    <div class="w values">
+      <div class="rv" style="--c:#DE9DB6"><span class="dot"></span><h3>ריח קודם</h3><p>אנחנו בוחרים ריחות שנעים להיכנס אליהם בסוף יום ארוך.</p></div>
+      <div class="rv" style="--c:#8DB7A2"><span class="dot"></span><h3>פשוט להשתמש</h3><p>מבריגים, מכניסים מחסנית, פותחים מים. זה הכל.</p></div>
+      <div class="rv" style="--c:#EFAE78"><span class="dot"></span><h3>כנות</h3><p>אנחנו כותבים רק מה שהמוצר באמת עושה.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= FAQ ================= -->
+<div data-v="faq" data-tone="light">
+  <section class="intro">
+    <div class="w"><h1 class="rv">שאלות נפוצות</h1></div>
+  </section>
+  <section class="sec tight">
+    <div class="w faq-g">
+      <div class="side"><h2>על המוצר</h2></div>
+      <div class="qa" id="faqList"></div>
+    </div>
+    <div class="w faq-g ship">
+      <div class="side"><h2>משלוחים והחזרות</h2></div>
+      <div class="qa" id="shipList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div data-v="contact" data-tone="dark">
+  <section class="intro ink">
+    <div class="glow"></div>
+    <div class="w"><h1 class="rv">דברו איתנו</h1><p class="lead rv">שאלה על ריח, על משלוח או על המנוי. נשמח לעזור.</p></div>
+  </section>
+  <section class="sec ink tight">
+    <div class="w contact">
+      <div class="rv"><h3>מייל</h3><p class="mono-ish" style="direction:ltr;text-align:right">hello@velvetrain.co.il<sup>*</sup></p></div>
+      <div class="rv"><h3>וואטסאפ</h3><p>מספר יתווסף בהמשך<sup>*</sup></p></div>
+      <div class="rv"><h3>אינסטגרם</h3><p style="direction:ltr;text-align:right">@velvetrain<sup>*</sup></p></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="w">
+    <div><img src="logo-on-dark.webp" alt="Velvet Rain"><p class="tagline">ראש מקלחת עם מחסנית ריח. טקס קטן, כל יום.</p></div>
+    <nav id="fnav" aria-label="ניווט תחתון"></nav>
+    <div><small>טיוטה פרטית. שום דבר לא פורסם, והכפתורים לא מחוברים לקופה.</small><small><sup>*</sup> ממתין לאישור הספק או להחלטה: זמן ההתקנה, גודל החיבור, האטם, חורי הריסוס, משך המחסנית, החומרים, שמות הריחות, קצב המנוי, ביטול, משלוח חינם, 14 יום ניסיון, אמצעי תשלום ופרטי קשר.</small></div>
+  </div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pages=[["home","בית"],["product","המוצר"],["scents","ריחות"],["subscription","מנוי"],["about","הסיפור"],["faq","שאלות"],["contact","צור קשר"]];
+$('#menu').innerHTML=pages.slice(1).map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')+`<a class="btn" href="#product"><span>להזמנה</span></a>`;
+$('#fnav').innerHTML=pages.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* name, latin, description, when, colour, tint, code */
+const scents=[
+ ["ערב לבנדר","Lavender Dusk","לבנדר רך ועץ חם, לסיום רגוע של היום.","לערב","#9C84C4","#ECE6F3","LAV"],
+ ["בוקר הדרים","Citrus Morning","תפוז, ברגמוט וקצת מנטה, להתעורר בקלות.","לבוקר","#EFAE78","#F8ECDF","CIT"],
+ ["אקליפטוס","Eucalyptus Mist","צלול ונקי, כמו אדים בספא.","לכל שעה","#8DB7A2","#E4EEE9","EUC"],
+ ["פריחה רכה","Soft Bloom","פרחוני ועדין, עם נגיעה של משי.","לערב","#DE9DB6","#F6E4EB","BLM"]
+];
+
+/* ---- drawn product ---- */
+let uid=0;
+const prodSVG=()=>{
+ const k='p'+(uid++);
+ let noz='';
+ [[0,1],[18,6],[36,12],[54,18],[72,24],[90,30]].forEach(([r,n])=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(r/18)*.26;noz+=`<circle cx="${(160+r*Math.cos(a)).toFixed(1)}" cy="${(160+r*Math.sin(a)).toFixed(1)}" r="3.3"/>`}});
+ let beads='';for(let y=410,j=0;y<612;y+=15,j++){[153,167].forEach((x,q)=>{if((j+q)%2===0)beads+=`<circle cx="${x}" cy="${y}" r="3.6"/>`})}
+ return `<svg viewBox="-40 0 400 790" role="img" aria-label="ראש המקלחת של Velvet Rain, עם מחסנית ריח בידית השקופה">
+<defs>
+<linearGradient id="ring${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#E9DCE3"/><stop offset=".8" stop-color="#B49CAA"/><stop offset="1" stop-color="#E6D8DF"/></linearGradient>
+<radialGradient id="face${k}" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F2EBEE"/><stop offset="1" stop-color="#D8C8D0"/></radialGradient>
+<linearGradient id="body${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C7B3BF"/><stop offset=".3" stop-color="#fff"/><stop offset=".62" stop-color="#F1E9ED"/><stop offset="1" stop-color="#B7A1AE"/></linearGradient>
+<linearGradient id="chr${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A7180"/><stop offset=".35" stop-color="#F7EFF3"/><stop offset=".7" stop-color="#A68E9B"/><stop offset="1" stop-color="#E6DAE0"/></linearGradient>
+<linearGradient id="gl${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+<linearGradient id="lq${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".3" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+</defs>
+<g transform="rotate(-9 160 420)">
+<path d="M130 262h60l-5 86h-50z" fill="url(#body${k})"/>
+<rect x="124" y="330" width="72" height="424" rx="36" fill="url(#body${k})"/>
+<rect x="134" y="348" width="7" height="384" rx="3.5" fill="#fff" opacity=".6"/>
+<rect x="121" y="352" width="78" height="13" rx="6.5" fill="url(#chr${k})"/>
+<rect x="138" y="384" width="44" height="252" rx="22" fill="#2a0f22" opacity=".22"/>
+<rect class="cart" x="145" y="396" width="30" height="228" rx="15"/>
+<rect x="145" y="396" width="30" height="228" rx="15" fill="url(#lq${k})"/>
+<g fill="#fff" opacity=".38">${beads}</g>
+<rect x="138" y="384" width="44" height="252" rx="22" fill="url(#gl${k})"/>
+<rect x="121" y="652" width="78" height="13" rx="6.5" fill="url(#chr${k})"/>
+<text x="160" y="712" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2" fill="#9A8491">VR</text>
+<rect x="140" y="750" width="40" height="26" rx="6" fill="url(#chr${k})"/>
+<circle cx="160" cy="160" r="134" fill="url(#ring${k})"/>
+<circle cx="160" cy="160" r="117" fill="url(#face${k})"/>
+<circle cx="160" cy="160" r="117" fill="none" stroke="#5B2549" stroke-opacity=".07" stroke-width="6"/>
+<g fill="#B9A3B0">${noz}</g>
+<path d="M66 92a120 120 0 0 1 70-62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+</g></svg>`};
+
+/* ---- drawn cartridge ---- */
+const vialSVG=i=>{
+ const [,,,,c,,code]=scents[i],k='v'+(uid++);
+ let beads='';for(let y=112,j=0;y<330;y+=16,j++){[48,72].forEach((x,q)=>{if((j+q)%2===0&&(y<190||y>268))beads+=`<circle cx="${x+(j%3)*2}" cy="${y}" r="4"/>`})}
+ return `<svg viewBox="0 0 120 360" aria-hidden="true">
+<defs>
+<linearGradient id="vc${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E6574"/><stop offset=".35" stop-color="#F7EFF3"/><stop offset=".7" stop-color="#A08896"/><stop offset="1" stop-color="#E3D6DD"/></linearGradient>
+<linearGradient id="vg${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+<linearGradient id="vl${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+</defs>
+<rect x="36" y="6" width="48" height="36" rx="10" fill="url(#vc${k})"/>
+<rect x="18" y="40" width="84" height="312" rx="42" fill="url(#vg${k})"/>
+<rect x="28" y="92" width="64" height="248" rx="32" fill="${c}"/>
+<rect x="28" y="92" width="64" height="248" rx="32" fill="url(#vl${k})"/>
+<g fill="#fff" opacity=".4">${beads}</g>
+<rect x="18" y="196" width="84" height="64" fill="#FBF9F8" opacity=".94"/>
+<text x="60" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="500" letter-spacing="1.5" fill="#24101D">${code}</text>
+<text x="60" y="246" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="2" fill="#76626E">VELVET RAIN</text>
+<rect x="30" y="58" width="8" height="272" rx="4" fill="#fff" opacity=".5"/>
+</svg>`};
+
+$$('[data-prod]').forEach(el=>el.innerHTML=prodSVG());
+const fillVials=root=>root.querySelectorAll('[data-vial]').forEach(el=>{if(!el.firstChild)el.innerHTML=vialSVG(+el.dataset.vial)});
+
+/* home shelf */
+$('[data-shelf]').innerHTML=scents.map(([h,l,d,,c],i)=>`<a class="sv rv" href="#scents" style="--c:${c}"><div class="v" data-vial="${i}"></div><h3>${h}</h3><span class="mono">${l}</span><p>${d}</p></a>`).join('');
+
+/* scents page */
+$('#bands').innerHTML=scents.map(([h,l,d,w,c,t],i)=>`<section class="band" id="band${i}" style="--c:${c};--t:${t}"><div class="w"><div class="orb rv"><div data-vial="${i}"></div></div><div class="rv"><span class="mono">${l}</span><h2>${h}</h2><p class="lead">${d}</p><span class="when">${w}</span></div></div></section>`).join('');
+$('[data-index]').innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" data-go="${i}" style="--c:${c}"><i></i>${h}</button>`).join('');
+$('[data-index]').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$('#band'+b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+fillVials(document);
+
+/* scent picker: hero and product page share one choice */
+let pick=0;
+const drawPick=()=>{
+ document.documentElement.style.setProperty('--scent',scents[pick][4]);
+ $('[data-picker]').innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" data-i="${i}" style="--c:${c}" aria-pressed="${i===pick}"><i></i>${h}</button>`).join('');
+ $('#chips').innerHTML=scents.map(([h,,,,c],i)=>`<button type="button" class="chip" data-i="${i}" style="--c:${c}" aria-pressed="${i===pick}"><i></i>${h}</button>`).join('');
+ $('[data-now]').textContent=scents[pick][1]+' · '+scents[pick][6];
+};
+const choose=e=>{const b=e.target.closest('[data-i]');if(!b)return;pick=+b.dataset.i;drawPick();$('#orderNote').textContent=''};
+$('[data-picker]').addEventListener('click',choose);
+$('#chips').addEventListener('click',choose);
+drawPick();
+$('#order').addEventListener('click',()=>{$('#orderNote').textContent=`זו טיוטה: ההזמנה של "${scents[pick][0]}" עוד לא מחוברת לקופה.`});
+
+/* benefits: title, text (trailing * = waits on supplier or decision) */
+const bens=[
+ ["מתברג ביד, בלי כלים","מסירים את הראש הישן ומבריגים את החדש על אותו צינור. בלי אינסטלטור, בפחות מדקה.*"],
+ ["מתאים לחיבור הנפוץ","תבריג ½ אינץ׳, החיבור הסטנדרטי ברוב המקלחות בארץ.*"],
+ ["ריח שממלא את החדר","המים עוברים דרך המחסנית, והריח עולה עם האדים בכל המקלחת."],
+ ["רואים את המחסנית","הידית שקופה, כך שרואים איזה ריח בפנים ומתי הגיע הזמן להחליף."],
+ ["מחליפים בשניות","פותחים את הידית, מחליפים מחסנית וסוגרים. בלי לפרק את הראש.*"],
+ ["פיזור מים צפוף","חורי ריסוס זעירים נותנים תחושה של זרם מלא. התחושה תלויה בלחץ המים בבית.*"],
+ ["בלי מים נוספים","תחושת הזרם מגיעה מהפיזור, לא מתוספת מים."],
+ ["ראש ידני, צינור קיים","מכוונים לאן שרוצים ותולים בחזרה על המתקן שכבר יש לכם.*"]
+];
+const sc=["#9C84C4","#EFAE78","#8DB7A2","#DE9DB6"];
+$$('[data-ben]').forEach(el=>el.innerHTML=bens.map(([h,t],i)=>`<div class="rv" style="--c:${sc[i%4]}"><i></i><h3>${h}</h3><p>${t.replace(/\*$/,'<sup>*</sup>')}</p></div>`).join(''));
+
+/* comparison: feature, regular head, Velvet Rain; y = yes for us */
+const cmp=[
+ ["ריח במקלחת","לא","כן"],
+ ["מחסנית ריח בידית שקופה","לא","כן"],
+ ["מחליפים ריח לפי מצב הרוח","לא","כן"],
+ ["התקנה ביד, בלי כלים","תלוי בדגם","כן*"],
+ ["ראש ידני על הצינור הקיים","תלוי בדגם","כן*"],
+ ["חורי ריסוס זעירים","תלוי בדגם","כן*"],
+ ["עובד גם בלי מחסנית","כן","כן*"],
+ ["מרכך מים או מונע אבנית","לא","לא"]
+];
+$$('[data-cmp]').forEach(el=>el.innerHTML=`<div class="row hd"><span></span><span>ראש רגיל</span><span>Velvet Rain</span></div>`+cmp.map(([f,a,b],i)=>`<div class="row${i===cmp.length-1?' hl':''}"><span>${f}</span><span>${a}</span><span class="${b.startsWith('כן')?'y':''}">${b.replace(/\*$/,'<sup>*</sup>')}</span></div>`).join('')+`<p class="cap">את השורה האחרונה אנחנו כותבים בכוונה. Velvet Rain נבנה בשביל הריח והחוויה, לא כדי לטפל במים.</p>`);
+
+/* faq */
+const qa=(id,list)=>$(id).innerHTML=list.map(([q,a])=>`<details><summary>${q}</summary><p>${a.replace(/\*$/,'<sup>*</sup>')}</p></details>`).join('');
+qa('#faqList',[
+ ["זה מתאים למקלחת שלי?","ראש המקלחת מתחבר לצינור מקלחת עם חיבור סטנדרטי של ½ אינץ׳, כמו ברוב הבתים בישראל. אין צורך בכלים.*"],
+ ["איך מתקינים?","מסירים את ראש המקלחת הקיים, מבריגים את Velvet Rain על אותו צינור ומהדקים ביד. זה לוקח פחות מדקה.*"],
+ ["צריך להחליף צינור או מתקן?","לא. משתמשים בצינור ובמתקן התלייה שכבר יש לכם.*"],
+ ["הזרם ירגיש חזק יותר?","חורי הריסוס הזעירים מפזרים את המים בצורה צפופה, וזה מרגיש מלא יותר. התחושה תלויה בלחץ המים בבית, והראש לא מוסיף מים.*"],
+ ["איך מחליפים מחסנית?","פותחים את הידית, מוציאים את המחסנית ומכניסים חדשה. בלי כלים ובלי לפרק את הראש.*"],
+ ["אילו ריחות יש?","ארבעה להתחלה: ערב לבנדר, בוקר הדרים, אקליפטוס ופריחה רכה.*"],
+ ["איך מנקים את הראש?","מנגבים את פני הראש מדי פעם. אם מצטברים משקעים מהמים, משרים במים עם מעט חומץ ושוטפים.*"],
+ ["כמה זמן מחזיקה מחסנית?","זה תלוי בכמה מתקלחים בבית. כשהריח נחלש, זה הזמן להחליף.*"],
+ ["אפשר להתקלח בלי מחסנית?","כן. ראש המקלחת עובד גם בלי מחסנית, פשוט בלי ריח.*"],
+ ["הריח נשאר על העור?","הריח מתפזר באדים בזמן המקלחת ונעלם בהדרגה אחריה."],
+ ["זה מסנן כלור או אבנית?","לא. Velvet Rain נבנה בשביל הריח והחוויה. הוא לא מרכך מים ולא מונע אבנית."],
+ ["איך עובד המנוי?","המחסניות נשלחות אליך אוטומטית, ואפשר לשנות ריח, לדחות משלוח או לבטל.*"]
+]);
+qa('#shipList',[
+ ["כמה זמן לוקח משלוח?","זמני המשלוח יפורסמו כאן לפני ההשקה.*"],
+ ["כמה עולה משלוח?","המשלוח חינם עד הבית.*"],
+ ["יש תקופת ניסיון?","כן, 14 יום. אם זה לא בשבילכם, מחזירים.*"],
+ ["איך משלמים?","בכרטיס אשראי, Bit או Apple Pay.*"],
+ ["אפשר להחזיר?","אפשר לבטל עסקה לפי חוק הגנת הצרכן. הפרטים המלאים יפורסמו כאן לפני ההשקה.*"]
+]);
+
+/* rain */
+$$('[data-rain]').forEach(r=>{const n=+r.dataset.rain;r.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(i*37+5)%100}%;animation-duration:${3.2+((i*7)%6)*.5}s;animation-delay:-${(i*1.37)%5}s"></i>`).join('')});
+
+/* reveal on scroll */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.transitionDelay='',1400)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+const watch=root=>root.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{if(io){el.style.transitionDelay=Math.min(i%4,3)*80+'ms';io.observe(el)}else el.classList.add('in')});
+
+/* routing and header */
+const top=$('#top'),views=$$('main>[data-v]');let tone='dark';
+const onScroll=()=>{top.classList.toggle('solid',scrollY>40&&!top.classList.contains('open'));top.classList.toggle('dk',tone==='dark')};
+const route=()=>{
+ const h=location.hash.slice(1),v=views.find(x=>x.dataset.v===h)||views[0];
+ views.forEach(x=>x.classList.toggle('on',x===v));
+ tone=v.dataset.tone;
+ $$('#menu a:not(.btn)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v.dataset.v));
+ top.classList.remove('open');$('#burger').setAttribute('aria-expanded','false');document.body.style.overflow='';
+ window.scrollTo(0,0);onScroll();watch(v);
+};
+addEventListener('hashchange',route);addEventListener('scroll',onScroll,{passive:true});
+$('#burger').addEventListener('click',()=>{const o=top.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';onScroll()});
+route();
+}
+</script>
+</body>
+</html>
