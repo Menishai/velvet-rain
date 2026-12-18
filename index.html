@@ -152,7 +152,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 .prod .cart{fill:var(--scent);transition:fill .7s var(--ease)}
 .stage .prod{--ph:min(66svh,620px);animation:float 7s ease-in-out infinite alternate}
 @keyframes float{to{transform:translateY(-14px)}}
-.picker{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px;padding:6px;border-radius:24px;background:#ffffff0d;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);width:min(100%,460px)}
+.picker{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:28px;padding:6px;border-radius:24px;background:#ffffff0d;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);width:min(100%,520px)}
 .picker button{display:grid;justify-items:center;gap:8px;padding:12px 4px 10px;border-radius:18px;font-size:13px;line-height:1.2;color:var(--on-dark-2);transition:background .35s,color .35s}
 .picker button i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
 .picker button:hover i{transform:scale(1.15)}
@@ -373,7 +373,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 }
 /* ===== Desktop ===== */
 @media(min-width:760px){
- .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
  .facts{gap:12px}
  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
  .values{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -382,6 +382,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 }
 @media(min-width:1000px){
  .hero-g{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+ .shelf{grid-template-columns:repeat(5,minmax(0,1fr))}
  .statement .w{grid-template-columns:minmax(0,1fr) minmax(0,.42fr);align-items:end}
  .bento{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
  .bento .pn:first-child{grid-row:span 2;min-height:740px}
@@ -435,7 +436,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <h1 class="rv"><span>המקלחת,</span><span>בריח שבחרת.</span></h1>
         <p class="lead rv">ראש מקלחת עם מחסנית ריח בתוך הידית. מבריגים ביד, בוחרים ריח, ופותחים מים.</p>
         <div class="ctas rv"><a class="btn light" href="#product"><span>לערכת הפתיחה</span><i>←</i></a><a class="link" href="#scents">הריחות</a></div>
-        <ul class="hfacts rv"><li>מתברג ביד בפחות מדקה<sup>*</sup></li><li>4 ריחות להתחלה<sup>*</sup></li><li>מחסנית מתחלפת בלי כלים<sup>*</sup></li></ul>
+        <ul class="hfacts rv"><li>מתברג ביד בפחות מדקה<sup>*</sup></li><li>5 ריחות להתחלה<sup>*</sup></li><li>מחסנית מתחלפת בלי כלים<sup>*</sup></li></ul>
       </div>
       <div class="stage">
         <div class="slot hero-slot" data-img="images/hero-shower.jpg" data-alt="ראש המקלחת של Velvet Rain על קיר אבן כהה, בתוך אדים" style="--ar:3/4" data-eager>
@@ -461,7 +462,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <div class="txt"><h3>ריח שעולה עם האדים</h3><p>המים עוברים דרך המחסנית בידית, והריח מתפזר בכל המקלחת.</p></div>
       </article>
       <article class="pn ink rv">
-        <div class="vis swap-v slot" data-img="images/feature-cartridges.jpg" data-alt="ארבע מחסניות הריח של Velvet Rain זו לצד זו" style="--ar:1/1"><div data-vial="1"></div><div data-vial="0"></div></div>
+        <div class="vis swap-v slot" data-img="images/feature-cartridges.jpg" data-alt="חמש מחסניות הריח של Velvet Rain זו לצד זו" style="--ar:1/1"><div data-vial="1"></div><div data-vial="0"></div></div>
         <div class="txt"><h3>מחליפים בשנייה</h3><p>ריח מעורר לבוקר ורגוע לערב. פותחים את הידית ומחליפים מחסנית.</p></div>
       </article>
       <article class="pn blush rv">
@@ -488,11 +489,11 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
       <div class="kit-stage rv slot" data-img="images/starter-kit.jpg" data-alt="ערכת הפתיחה של Velvet Rain: ראש המקלחת ומחסנית ריח אחת" style="--ar:4/5"><div class="glow"></div><div class="prod" data-prod></div></div>
       <div class="rv">
         <h2>ערכת הפתיחה</h2>
-        <div class="price"><small>₪</small>149</div>
+        <div class="price"><small>₪</small>159</div>
         <p class="lead">ראש מקלחת ומחסנית ריח לבחירה.</p>
         <dl class="facts"><div><dt>בקופסה</dt><dd>ראש מקלחת ידני</dd></div><div><dt>ריח</dt><dd>מחסנית אחת לבחירה</dd></div><div><dt>הוראות</dt><dd>בעברית</dd></div></dl>
         <div class="chips kit-chips" data-chips role="group" aria-label="בחירת ריח לערכה"></div>
-        <a class="btn" href="#product"><span>להזמנה עכשיו · ₪149</span><i>←</i></a>
+        <a class="btn" href="#product"><span>להזמנה עכשיו · ₪159</span><i>←</i></a>
         <!-- reviews: real buyer quotes go here once there are real orders. None yet, so nothing is shown. -->
         <ul class="perks"><li>משלוח חינם<sup>*</sup></li><li>14 יום ניסיון<sup>*</sup></li><li>אשראי, Bit ו-Apple Pay<sup>*</sup></li></ul>
       </div>
@@ -510,11 +511,11 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
     <div class="w refill-g">
       <div class="rv">
         <h2>הריח לא נגמר</h2>
-        <p class="lead" style="margin:26px 0 22px;color:#5A4652">שלוש מחסניות ב-₪69, נשלחות אליך אוטומטית. בוחרים ריחות, ומבטלים מתי שרוצים.<sup>*</sup></p>
-        <p class="per">₪69 לשלוש · כ-₪23 למחסנית<sup>*</sup></p>
-        <a class="btn light sm" href="#subscription"><span>לבחירת 3 ריחות</span><i>←</i></a>
+        <p class="lead" style="margin:26px 0 22px;color:#5A4652">מארז של שלוש מחסניות ורד דמשק, או מחסנית בודדת בכל ריח. מזמינים שוב כשהריח נחלש.<sup>*</sup></p>
+        <p class="per">₪262 לשלוש ורד · ₪119 למחסנית בודדת<sup>*</sup></p>
+        <a class="btn light sm" href="#subscription"><span>למחסניות</span><i>←</i></a>
       </div>
-      <div class="fan rv slot" data-img="images/subscription-trio.jpg" data-alt="שלוש מחסניות ריח שמגיעות במנוי" style="--ar:3/2"><div data-vial="2"></div><div data-vial="0"></div><div data-vial="3"></div></div>
+      <div class="fan rv slot" data-img="images/subscription-trio.jpg" data-alt="מארז של שלוש מחסניות ורד דמשק" style="--ar:3/2"><div data-vial="0"></div><div data-vial="0"></div><div data-vial="0"></div></div>
     </div>
   </section>
 
@@ -533,10 +534,10 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
       <div class="pinfo">
         <span class="tag" style="color:var(--mute)">Velvet Rain · starter kit</span>
         <h1 style="margin-top:22px">ערכת הפתיחה</h1>
-        <div class="price"><small>₪</small>149</div>
+        <div class="price"><small>₪</small>159</div>
         <p class="lead">ראש מקלחת ידני ומחסנית ריח אחת. בחרו ריח:</p>
         <div class="chips" id="chips" data-chips role="group" aria-label="בחירת ריח"></div>
-        <button class="btn" id="order"><span>להזמנה עכשיו · ₪149</span><i>←</i></button>
+        <button class="btn" id="order"><span>להזמנה עכשיו · ₪159</span><i>←</i></button>
         <!-- reviews: real buyer quotes go here once there are real orders. None yet, so nothing is shown. -->
         <p class="note" id="orderNote" aria-live="polite"></p>
         <ul class="perks" style="margin-top:6px"><li>משלוח חינם<sup>*</sup></li><li>14 יום ניסיון<sup>*</sup></li><li>אשראי, Bit ו-Apple Pay<sup>*</sup></li></ul>
@@ -616,12 +617,12 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
       <div class="sub-card rv">
         <div class="glow"></div>
         <div style="position:relative">
-          <h2>שלוש מחסניות</h2>
-          <div class="price"><small>₪</small>69</div>
-          <p class="lead">בכל משלוח, בריחות שבחרת.</p>
-          <p class="per on">כ-₪23 למחסנית<sup>*</sup></p>
+          <h2>שלוש מחסניות ורד</h2>
+          <div class="price"><small>₪</small>262</div>
+          <p class="lead">מארז ורד דמשק. שאר הריחות נמכרים בודדים.</p>
+          <p class="per on">מחסנית בודדת בכל ריח: ₪119<sup>*</sup></p>
         </div>
-        <div class="fan slot" data-img="images/subscription-trio.jpg" data-alt="שלוש מחסניות ריח שמגיעות במנוי" style="--ar:3/2"><div data-vial="1"></div><div data-vial="3"></div><div data-vial="2"></div></div>
+        <div class="fan slot" data-img="images/subscription-trio.jpg" data-alt="מארז של שלוש מחסניות ורד דמשק" style="--ar:3/2"><div data-vial="0"></div><div data-vial="0"></div><div data-vial="0"></div></div>
       </div>
     </div>
   </section>
@@ -629,7 +630,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
     <div class="w">
       <h2 class="rv">איך זה עובד</h2>
       <div class="steps">
-        <div class="step rv"><span class="n">1</span><h3>בוחרים ריחות</h3><p>שלושה מאותו ריח, או שילוב לבוקר ולערב.</p></div>
+        <div class="step rv"><span class="n">1</span><h3>בוחרים ריחות</h3><p>מארז של שלוש ורד דמשק, או מחסניות בודדות בכל ריח.<sup>*</sup></p></div>
         <div class="step rv"><span class="n">2</span><h3>בוחרים קצב</h3><p>המחסניות נשלחות אליך בזמן קבוע.<sup>*</sup></p></div>
         <div class="step rv"><span class="n">3</span><h3>משנים מתי שרוצים</h3><p>מחליפים ריח, דוחים משלוח או מבטלים.<sup>*</sup></p></div>
       </div>
@@ -716,10 +717,11 @@ $('#fnav').innerHTML=pages.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
 
 /* name, latin, description, when, colour, tint, code */
 const scents=[
- ["ערב לבנדר","Lavender Dusk","לבנדר רך ועץ חם, לסיום רגוע של היום.","לערב","#9C84C4","#ECE6F3","LAV"],
- ["בוקר הדרים","Citrus Morning","תפוז, ברגמוט וקצת מנטה, להתעורר בקלות.","לבוקר","#EFAE78","#F8ECDF","CIT"],
- ["אקליפטוס","Eucalyptus Mist","צלול ונקי, כמו אדים בספא.","לכל שעה","#8DB7A2","#E4EEE9","EUC"],
- ["פריחה רכה","Soft Bloom","פרחוני ועדין, עם נגיעה של משי.","לערב","#DE9DB6","#F6E4EB","BLM"]
+ ["ורד דמשק","Damask Rose","ורד עמוק ומתוק, לערב שמתחיל לאט.","לערב","#C46A82","#F6E2E8","ROS"],
+ ["מגנוליה","Magnolia Whisper","פרח לבן ורך, נקי ועדין.","לכל שעה","#D4B483","#F6EFE3","MAG"],
+ ["פרח סגול","Purple Bloom","פרחוני עמוק ושקט, לסוף יום ארוך.","לערב","#9C84C4","#ECE6F3","PUR"],
+ ["מלח ים ולימון","Sea Salt Lemon","רענן ומתקתק, כמו בוקר ליד הים.","לבוקר","#7FB6BE","#E3F0F1","SSL"],
+ ["יסמין","Jasmine","פרחוני ולח, כמו גשם על יסמין בערב קיץ.","לכל שעה","#8DB7A2","#E4EEE9","JAS"]
 ];
 
 /* ---- drawn product: open-ring head, clear handle with the scent cartridge ---- */
@@ -787,7 +789,7 @@ $$('[data-prod]').forEach(el=>el.innerHTML=prodSVG());
 const fillVials=root=>root.querySelectorAll('[data-vial]').forEach(el=>{if(!el.firstChild)el.innerHTML=vialSVG(+el.dataset.vial)});
 
 /* home shelf */
-const scentImg=[["scent-lavender.jpg","מחסנית ערב לבנדר ליד ענפי לבנדר ואדים"],["scent-citrus.jpg","מחסנית בוקר הדרים ליד קליפות תפוז ועלים"],["scent-eucalyptus.jpg","מחסנית אקליפטוס ליד עלים ירוקים טריים"],["scent-blossom.jpg","מחסנית פריחה רכה ליד עלי כותרת ורודים"]];
+const scentImg=[["scent-rose.jpg","מחסנית ורד דמשק ליד עלי ורד כהים ואדים"],["scent-magnolia.jpg","מחסנית מגנוליה ליד פרח מגנוליה לבן"],["scent-purple.jpg","מחסנית פרח סגול ליד פרחים סגולים"],["scent-sealemon.jpg","מחסנית מלח ים ולימון ליד פרוסות לימון ומלח ים"],["scent-jasmine.jpg","מחסנית יסמין ליד פרחי יסמין לבנים ועלים"]];
 const sAttr=i=>`data-img="images/${scentImg[i][0]}" data-alt="${scentImg[i][1]}" style="--ar:3/4"`;
 $('[data-shelf]').innerHTML=scents.map(([h,l,d,,c],i)=>`<a class="sv rv" href="#scents" style="--c:${c}"><div class="v slot" ${sAttr(i)}><div data-vial="${i}"></div></div><h3>${h}</h3><span class="mono">${l}</span><p>${d}</p></a>`).join('');
 
@@ -861,7 +863,7 @@ qa('#faqList',[
  ["צריך להחליף צינור או מתקן?","לא. משתמשים בצינור ובמתקן התלייה שכבר יש לכם.*"],
  ["הזרם ירגיש חזק יותר?","חורי הריסוס הזעירים מפזרים את המים בצורה צפופה, וזה מרגיש מלא יותר. התחושה תלויה בלחץ המים בבית, והראש לא מוסיף מים.*"],
  ["איך מחליפים מחסנית?","פותחים את הידית, מוציאים את המחסנית ומכניסים חדשה. בלי כלים ובלי לפרק את הראש.*"],
- ["אילו ריחות יש?","ארבעה להתחלה: ערב לבנדר, בוקר הדרים, אקליפטוס ופריחה רכה.*"],
+ ["אילו ריחות יש?","חמישה להתחלה: ורד דמשק, מגנוליה, פרח סגול, מלח ים ולימון ויסמין.*"],
  ["איך מנקים את הראש?","מנגבים את פני הראש מדי פעם. אם מצטברים משקעים מהמים, משרים במים עם מעט חומץ ושוטפים.*"],
  ["כמה זמן מחזיקה מחסנית?","זה תלוי בכמה מתקלחים בבית. כשהריח נחלש, זה הזמן להחליף.*"],
  ["אפשר להתקלח בלי מחסנית?","כן. ראש המקלחת עובד גם בלי מחסנית, פשוט בלי ריח.*"],
