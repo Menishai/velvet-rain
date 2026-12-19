@@ -81,6 +81,7 @@ em{font-style:normal;color:var(--plum)}
 .per.on::before{background:var(--blush)}
 .link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .45s var(--ease)}
 .link:hover{background-size:100% 1px}
+button.link{border:0;padding:0 0 2px;color:inherit;font:inherit;font-weight:500;cursor:pointer;background-color:transparent}
 .link::after{content:"←";margin-inline-start:10px;transition:transform .45s var(--ease)}
 .link:hover::after{transform:translateX(-5px)}
 
@@ -436,7 +437,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <span class="tag rv">Velvet Rain · shower ritual</span>
         <h1 class="rv"><span>המקלחת,</span><span>בריח שבחרת.</span></h1>
         <p class="lead rv">ראש מקלחת עם קפסולת ריח בידית השקופה. המים עוברים דרכה, והאדים ממלאים את המקלחת בריח שבחרתם.</p>
-        <div class="ctas rv"><a class="btn light" href="#product"><span>לבחירת הריח שלך</span><i>←</i></a><a class="link" href="#scents">לגלות את הריחות</a></div>
+        <div class="ctas rv"><a class="btn light" href="#product"><span>להזמנת ערכת הפתיחה</span><i>←</i></a><button type="button" class="link" data-scrollto=".bento">איך זה עובד</button></div>
         <ul class="hfacts rv"><li>מתברג ביד בפחות מדקה</li><li>5 ריחות לבחירה</li><li>משלוח חינם עד הבית</li></ul>
       </div>
       <div class="stage">
@@ -831,6 +832,7 @@ $$('[data-chips]').forEach(el=>el.addEventListener('click',choose));
 drawPick();
 $('#order').addEventListener('click',()=>{$('#orderNote').textContent=`ערכת פתיחה עם ${scents[pick][0]}. משלוח חינם עד הבית, תוך 10 עד 20 ימי עסקים. (טיוטה: הכפתור עוד לא מחובר לקופה.)`});
 $$('[data-draft]').forEach(b=>b.addEventListener('click',()=>{const n=b.nextElementSibling;if(n)n.textContent='משלוח חינם עד הבית, תוך 10 עד 20 ימי עסקים. (טיוטה: הכפתור עוד לא מחובר לקופה.)'}));
+$$('[data-scrollto]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.scrollto);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 $$('[data-totop]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));
 
 /* benefits: icon, title, text (trailing * = waits on supplier or decision) */
