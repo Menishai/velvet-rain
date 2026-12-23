@@ -413,6 +413,14 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .js .rv{opacity:1;transform:none}
 }
+.values.four{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.values.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.values.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.club-head{display:grid;gap:18px;margin-bottom:clamp(40px,5vw,64px)}
+.club-head .lead{max-width:46ch}
+.club-price{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(36px,4vw,56px);font:500 15px/1.4 var(--m);color:var(--on-dark-lead)}
+.club-price b{color:var(--on-dark);font-weight:600}
+.club-fine{margin-top:18px;font-size:13px;color:var(--on-dark-2);max-width:60ch}
 </style>
 </head>
 <body>
@@ -497,7 +505,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <div class="chips kit-chips" data-chips role="group" aria-label="בחירת ריח לערכה"></div>
         <a class="btn" href="#product"><span>להזמנה עכשיו · ₪159</span><i>←</i></a>
         <!-- reviews: real buyer quotes go here once there are real orders. None yet, so nothing is shown. -->
-        <ul class="perks"><li>משלוח חינם</li><li>14 יום ניסיון</li><li>אשראי, Bit ו-Apple Pay</li></ul>
+        <ul class="perks"><li>משלוח חינם</li><li>14 יום ניסיון</li><li>כניסה חינם למועדון Velvet</li><li>אשראי, Bit ו-Apple Pay</li></ul>
       </div>
     </div>
   </section>
@@ -514,8 +522,8 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
       <div class="rv">
         <h2>הריח לא נגמר</h2>
         <p class="lead" style="margin:26px 0 22px;color:#5A4652">כשהריח נחלש, קפסולה חדשה נכנסת בשנייה. בכל אחד מחמשת הריחות, וורד דמשק גם בשלישייה משתלמת.</p>
-        <p class="per">₪119 לקפסולה · ₪262 לשלישיית ורד</p>
-        <a class="btn light sm" href="#refill"><span>לקפסולות</span><i>←</i></a>
+        <p class="per">₪119 לקפסולה · לחברי מועדון Velvet רק ₪99</p>
+        <a class="btn light sm" href="#refill"><span>למועדון ולקפסולות</span><i>←</i></a>
       </div>
       <div class="fan rv slot" data-img="images/subscription-trio.jpg" data-alt="שלוש קפסולות ורד דמשק" style="--ar:3/2"><div data-vial="0"></div><div data-vial="0"></div><div data-vial="0"></div></div>
     </div>
@@ -542,7 +550,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <button class="btn" id="order"><span>להזמנה עכשיו · ₪159</span><i>←</i></button>
         <!-- reviews: real buyer quotes go here once there are real orders. None yet, so nothing is shown. -->
         <p class="note" id="orderNote" aria-live="polite"></p>
-        <ul class="perks" style="margin-top:6px"><li>משלוח חינם</li><li>14 יום ניסיון</li><li>אשראי, Bit ו-Apple Pay</li></ul>
+        <ul class="perks" style="margin-top:6px"><li>משלוח חינם</li><li>14 יום ניסיון</li><li>כניסה חינם למועדון Velvet</li><li>אשראי, Bit ו-Apple Pay</li></ul>
         <dl class="facts wide" style="margin-top:32px"><div><dt>התקנה</dt><dd>ביד, בפחות מדקה</dd></div><div><dt>חיבור</dt><dd>½ אינץ׳ סטנדרטי</dd></div><div><dt>קפסולה</dt><dd>מתחלפת בשנייה</dd></div><div><dt>ידית</dt><dd>שקופה, רואים את הריח</dd></div></dl>
       </div>
     </div>
@@ -613,7 +621,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
   <section class="intro blush">
     <div class="w">
       <h1 class="rv">הריח לא נגמר.</h1>
-      <p class="lead rv" style="color:#5A4652">כשהריח נחלש, קפסולה חדשה מחזירה אותו בשנייה. בכל אחד מחמשת הריחות.</p>
+      <p class="lead rv" style="color:#5A4652">כשהריח נחלש, קפסולה חדשה מחזירה אותו בשנייה. ולחברי מועדון Velvet, כל קפסולה עולה פחות.</p>
     </div>
   </section>
   <section class="sec">
@@ -623,8 +631,8 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
         <div style="position:relative">
           <h2>שלישיית ורד דמשק</h2>
           <div class="price"><small>₪</small>262</div>
-          <p class="lead">שלוש קפסולות של ורד דמשק, וחוסכים ₪95 לעומת שלוש בודדות.</p>
-          <p class="per on">קפסולה בודדת בכל ריח: ₪119</p>
+          <p class="lead">שלוש קפסולות של ורד דמשק, וחוסכים ₪95 לעומת שלוש בודדות. בחברי המועדון: ₪219.</p>
+          <p class="per on">קפסולה בודדת בכל ריח: ₪119 · במועדון: ₪99</p>
           <button type="button" class="btn light" data-draft style="margin-top:28px"><span>להזמנה · ₪262</span><i>←</i></button>
           <p class="note" aria-live="polite"></p>
         </div>
@@ -632,12 +640,26 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
       </div>
     </div>
   </section>
+  <section class="sec ink" id="club">
+    <div class="glow"></div>
+    <div class="w">
+      <div class="club-head"><span class="tag rv">Velvet Club</span><h2 class="rv">מועדון Velvet</h2><p class="lead rv">למי שהמקלחת כבר הפכה לטקס. מצטרפים בחינם עם ההזמנה הראשונה, ונהנים מכל הזמנה שאחריה.</p></div>
+      <div class="values four">
+        <div class="rv" style="--c:#C46A82"><span class="dot"></span><h3>מחיר חברים</h3><p>כל קפסולה ב-₪99 במקום ₪119, ושלישיית ורד דמשק ב-₪219.</p></div>
+        <div class="rv" style="--c:#D4B483"><span class="dot"></span><h3>קפסולה חמישית במתנה</h3><p>בכל הזמנה חמישית מצטרפת קפסולה בריח לבחירתכם, עלינו.</p></div>
+        <div class="rv" style="--c:#9C84C4"><span class="dot"></span><h3>ריחות חדשים ראשונים</h3><p>חברי המועדון מקבלים ריח חדש לפני כולם.</p></div>
+        <div class="rv" style="--c:#7FB6BE"><span class="dot"></span><h3>מתנה ליום ההולדת</h3><p>בחודש יום ההולדת, קפסולה במתנה עם כל הזמנה.</p></div>
+      </div>
+      <div class="club-price rv"><span>קפסולה: <b>₪99</b> במקום ₪119</span><span>שלישיית ורד: <b>₪219</b> במקום ₪262</span><span>הצטרפות: <b>חינם</b></span></div>
+      <p class="club-fine">בלי דמי חבר, בלי התחייבות ובלי חיוב קבוע. מחיר החברים חל על הזמנות עם המייל שאיתו נרשמתם.</p>
+    </div>
+  </section>
   <section class="sec rose">
     <div class="w">
       <h2 class="rv">איך זה עובד</h2>
       <div class="steps">
         <div class="step rv"><span class="n">1</span><h3>בוחרים ריח</h3><p>קפסולה בודדת בכל אחד מחמשת הריחות, או שלישיית ורד דמשק.</p></div>
-        <div class="step rv"><span class="n">2</span><h3>מזמינים כשצריך</h3><p>בלי התחייבות ובלי חיוב קבוע. מזמינים רק כשהריח נחלש.</p></div>
+        <div class="step rv"><span class="n">2</span><h3>מזמינים כשצריך</h3><p>בלי התחייבות ובלי חיוב קבוע. כשהריח מתחיל להיחלש, נזכיר לכם במייל.</p></div>
         <div class="step rv"><span class="n">3</span><h3>מחליפים בשנייה</h3><p>פותחים את הידית, מוציאים את הקפסולה הישנה ומכניסים חדשה.</p></div>
       </div>
     </div>
@@ -720,7 +742,7 @@ main>[data-v].on{display:block;animation:fade .6s var(--ease)}
 {
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const pages=[["home","בית"],["product","המוצר"],["scents","ריחות"],["refill","קפסולות"],["about","הסיפור"],["faq","שאלות"],["contact","צור קשר"]];
+const pages=[["home","בית"],["product","המוצר"],["scents","ריחות"],["refill","המועדון"],["about","הסיפור"],["faq","שאלות"],["contact","צור קשר"]];
 $('#menu').innerHTML=pages.slice(1).map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')+`<a class="btn" href="#product"><span>להזמנה</span></a>`;
 $('#fnav').innerHTML=pages.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
 
@@ -875,7 +897,10 @@ qa('#faqList',[
  ["אילו ריחות יש?","חמישה: ורד דמשק, מגנוליה, פרח סגול, מלח ים ולימון ויסמין."],
  ["איך מחליפים קפסולה?","פותחים את הידית, מוציאים את הקפסולה ומכניסים חדשה. בלי כלים ובלי לפרק את הראש."],
  ["כמה זמן מחזיקה קפסולה?","זה תלוי בכמה מתקלחים בבית. כשהריח נחלש, זה הזמן לקפסולה חדשה."],
- ["איך מזמינים קפסולות?","מזמינים כשהריח נחלש: קפסולה בודדת בכל ריח, או שלישיית ורד דמשק במחיר משתלם. אין מנוי ואין חיוב קבוע."],
+ ["איך מזמינים קפסולות?","מזמינים כשהריח נחלש: קפסולה בודדת בכל ריח, או שלישיית ורד דמשק במחיר משתלם. אין חיוב קבוע."],
+ ["מה זה מועדון Velvet?","מועדון לקוחות חינם. חברים מקבלים קפסולות ב-₪99 במקום ₪119, שלישיית ורד ב-₪219, קפסולה במתנה בכל הזמנה חמישית, ריחות חדשים לפני כולם וקפסולה במתנה בחודש יום ההולדת."],
+ ["איך מצטרפים למועדון?","ההצטרפות אוטומטית וחינם עם ההזמנה הראשונה. מחיר החברים חל על הזמנות עם אותו מייל."],
+ ["צריך להתחייב או לשלם דמי חבר?","לא. אין דמי חבר, אין התחייבות ואין חיוב קבוע. מזמינים רק כשרוצים."],
  ["הזרם ירגיש חזק יותר?","חורי הריסוס הזעירים מפזרים את המים בצורה צפופה, וזה מרגיש מלא יותר. התחושה תלויה בלחץ המים בבית."],
  ["אפשר להתקלח בלי קפסולה?","כן. ראש המקלחת עובד גם בלי קפסולה, פשוט בלי ריח."],
  ["הריח נשאר על העור?","הריח מתפזר באדים בזמן המקלחת ונעלם בהדרגה אחריה."],
